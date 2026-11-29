@@ -6,52 +6,62 @@
     <title>Gestão de Inscrições</title>
     <style>
         :root {
-            --primary-color: #2563eb; 
+            --primary-color: #2563eb;
             --primary-dark: #1d4ed8;
             --secondary-color: #64748b;
-            --success-color: #16a34a; 
-            --warning-color: #d97706; 
-            --danger-color: #dc2626; 
-            --background-color: #f8fafc; 
+            --success-color: #16a34a;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
             --text-dark: #0f172a;
             --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
             --modal-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
         }
 
-        body { 
-            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-            background-color: var(--background-color); 
-            margin: 0; 
-            padding: 0; 
-            color: var(--text-dark);
+        * {
             box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
             -webkit-font-smoothing: antialiased;
         }
 
-        header { 
-            background-color: #ffffff;
-            box-shadow: var(--card-shadow); 
-            padding: 20px;
-            margin: 20px 0 30px 0; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            border-radius: 12px; 
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px 20px;
         }
-        
-        header > div:first-child { 
-            width: 135px;
-            visibility: hidden; 
+
+        header {
+            background-color: #ffffff;
+            box-shadow: var(--card-shadow);
+            padding: 20px;
+            margin: 20px 0 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px;
+            gap: 12px;
+        }
+
+        .header-spacer {
+            width: 165px;
         }
 
         #titulo-evento {
             color: var(--text-dark);
-            font-size: 1.5rem;
-            margin: 0 10px; 
+            font-size: 1.45rem;
+            margin: 0;
             font-weight: 700;
-            flex-grow: 1; 
+            flex-grow: 1;
             text-align: center;
             letter-spacing: -0.025em;
+            line-height: 1.3;
         }
 
         .btn-voltar-dashboard {
@@ -63,39 +73,32 @@
             font-weight: 600;
             font-size: 0.9rem;
             transition: all 0.2s ease;
-            white-space: nowrap; 
+            white-space: nowrap;
             box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
         }
+
         .btn-voltar-dashboard:hover {
             background-color: var(--primary-dark);
             transform: translateY(-1px);
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px 40px 20px;
-        }
-        
         h2 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: var(--text-dark);
-            margin: 35px 0 15px 0;
+            margin: 30px 0 15px 0;
             font-weight: 700;
             letter-spacing: -0.025em;
         }
 
-        /* Estilização do Campo de Busca */
         .busca-container {
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
 
         #inputBusca {
             width: 100%;
-            padding: 12px 16px;
-            box-sizing: border-box;
+            padding: 13px 16px;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
+            border-radius: 10px;
             font-family: inherit;
             font-size: 0.95rem;
             background-color: #ffffff;
@@ -109,41 +112,41 @@
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
-        /* Mudança para Grid para responsividade nativa dos cards */
-        .quadro-resumo { 
+        .quadro-resumo {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px; 
-            margin-bottom: 30px; 
+            gap: 16px;
+            margin-bottom: 28px;
         }
 
-        .contador { 
-            background-color: #fff; 
-            padding: 20px;
-            border-radius: 12px; 
-            text-align: left; 
-            box-shadow: var(--card-shadow); 
+        .contador {
+            background-color: #fff;
+            padding: 18px 20px;
+            border-radius: 12px;
+            text-align: left;
+            box-shadow: var(--card-shadow);
             border-left: 5px solid var(--primary-color);
             transition: transform 0.2s ease;
         }
+
         .contador:hover {
             transform: translateY(-2px);
         }
-        
-        .contador h3 { 
-            margin: 0 0 8px 0; 
-            font-size: 0.85rem; 
+
+        .contador h3 {
+            margin: 0 0 6px 0;
+            font-size: 0.8rem;
             color: var(--secondary-color);
             text-transform: uppercase;
             letter-spacing: 0.05em;
             font-weight: 600;
         }
-        
-        .contador p { 
-            font-size: 2rem; 
-            margin: 0; 
-            font-weight: 800; 
-            letter-spacing: -0.05em;
+
+        .contador p {
+            font-size: 1.9rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.04em;
         }
 
         .total { border-left-color: var(--primary-color); }
@@ -155,46 +158,105 @@
         .cancelado { border-left-color: var(--danger-color); }
         .cancelado p { color: var(--danger-color); }
 
+        /* Tabela Desktop */
         .table-responsive {
-            overflow-x: auto; 
             width: 100%;
             margin-bottom: 20px;
             background: #ffffff;
             border-radius: 12px;
             box-shadow: var(--card-shadow);
             border: 1px solid #e2e8f0;
+            overflow: hidden;
         }
 
-        table { 
+        table {
             width: 100%;
-            min-width: 800px; 
-            border-collapse: collapse; 
-            background-color: #fff; 
+            border-collapse: collapse;
+            background-color: #fff;
         }
-        th, td { 
-            padding: 16px 20px; 
-            text-align: left; 
-            border-bottom: 1px solid #f1f5f9; 
-            white-space: nowrap; 
+
+        th, td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
             font-size: 0.92rem;
+            vertical-align: middle;
         }
-        th { 
-            background-color: #f8fafc; 
-            color: var(--secondary-color); 
+
+        th {
+            background-color: #f8fafc;
+            color: var(--secondary-color);
             font-weight: 600;
             text-transform: uppercase;
             font-size: 0.75rem;
             letter-spacing: 0.05em;
             border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
         }
+
         tbody tr {
             transition: background-color 0.15s ease;
         }
-        tbody tr:hover { 
-            background-color: #f8fafc; 
+
+        tbody tr:hover {
+            background-color: #f8fafc;
         }
 
-        /* Estilização dos status em formato Badge/Pill */
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Nome + Sub-linha de Ordem, Categoria e Peso */
+        .atleta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .atleta-nome {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.96rem;
+            line-height: 1.3;
+        }
+
+        .atleta-sublinha {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .badge-ordem {
+            display: inline-flex;
+            align-items: center;
+            background-color: #eff6ff;
+            color: var(--primary-dark);
+            border: 1px solid #bfdbfe;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .badge-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .badge-info strong {
+            color: #475569;
+            font-weight: 600;
+        }
+
         .status-pendente, .status-confirmado, .status-cancelado {
             display: inline-flex;
             align-items: center;
@@ -202,26 +264,31 @@
             border-radius: 9999px;
             font-size: 0.8rem;
             font-weight: 600;
+            white-space: nowrap;
         }
+
         .status-pendente { background-color: #fef3c7; color: var(--warning-color); }
         .status-confirmado { background-color: #dcfce7; color: var(--success-color); }
         .status-cancelado { background-color: #fee2e2; color: var(--danger-color); }
 
-        .btn-confirmar { 
-            background-color: var(--primary-color); 
-            color: white; 
-            border: none; 
-            padding: 8px 14px; 
-            border-radius: 6px; 
+        .btn-confirmar {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-size: 0.85em;
+            font-size: 0.85rem;
             font-weight: 600;
+            white-space: nowrap;
             box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
         }
-        .btn-confirmar:hover { 
-            background-color: var(--primary-dark); 
+
+        .btn-confirmar:hover {
+            background-color: var(--primary-dark);
         }
+
         .btn-confirmar:disabled {
             background-color: #e2e8f0;
             color: #94a3b8;
@@ -229,30 +296,34 @@
             box-shadow: none;
         }
 
-        .modal { 
-            display: none; 
-            position: fixed; 
-            z-index: 1000; 
-            left: 0; 
-            top: 0; 
-            width: 100%; 
-            height: 100%; 
-            background-color: rgba(15, 23, 42, 0.6); 
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(4px);
             align-items: center;
             justify-content: center;
+            padding: 16px;
         }
-        .modal-content { 
-            background-color: #fefefe; 
-            margin: 6% auto; 
-            padding: 30px; 
-            width: 90%; 
-            max-width: 480px; 
+
+        .modal-content {
+            background-color: #fefefe;
+            padding: 26px;
+            width: 100%;
+            max-width: 460px;
             border-radius: 16px;
             box-shadow: var(--modal-shadow);
-            animation: modalFadeIn 0.3s ease-out;
+            animation: modalFadeIn 0.25s ease-out;
+            max-height: 92vh;
+            overflow-y: auto;
         }
-        
+
         @keyframes modalFadeIn {
             from { transform: translateY(15px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
@@ -260,21 +331,21 @@
 
         .modal-content h3 {
             margin-top: 0;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 700;
             letter-spacing: -0.025em;
         }
 
         .modal-content p {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: #475569;
-            margin: 8px 0;
+            margin: 6px 0;
         }
 
         hr {
             border: 0;
             border-top: 1px solid #e2e8f0;
-            margin: 20px 0;
+            margin: 18px 0;
         }
 
         label {
@@ -287,15 +358,15 @@
 
         #valorPago, #tipoPagamento {
             width: 100%;
-            padding: 10px 12px;
-            margin: 0 0 20px 0;
-            box-sizing: border-box;
+            padding: 11px 12px;
+            margin: 0 0 18px 0;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: 1rem;
             transition: all 0.2s ease;
         }
+
         #valorPago:focus, #tipoPagamento:focus {
             outline: none;
             border-color: var(--primary-color);
@@ -303,119 +374,228 @@
         }
 
         .modal-buttons {
-            display: flex; 
-            justify-content: flex-end; 
-            gap: 12px; 
-            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 6px;
         }
+
         .modal-buttons button {
-            padding: 12px 18px;
+            padding: 12px 16px;
             border-radius: 8px;
-            flex-grow: 1; 
+            flex-grow: 1;
             font-weight: 600;
             font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.2s ease;
         }
-        .btn-voltar { 
-            background-color: #f1f5f9; 
+
+        .btn-voltar {
+            background-color: #f1f5f9;
             color: #475569;
             border: 1px solid #cbd5e1;
         }
+
         .btn-voltar:hover {
             background-color: #e2e8f0;
         }
-        .btn-modal-confirmar { 
-            background-color: var(--success-color); 
+
+        .btn-modal-confirmar {
+            background-color: var(--success-color);
             color: white;
             border: none;
             box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
         }
-        .btn-modal-confirmar:hover { 
-            background-color: #15803d; 
+
+        .btn-modal-confirmar:hover {
+            background-color: #15803d;
         }
 
-        /* ==========================================================================
-           MEDIA QUERIES - RESPONSIVIDADE COMPLETA PARA DISPOSITIVOS MÓVEIS
-           ========================================================================== */
-        
+        /* Tablets */
         @media (max-width: 992px) {
-            .quadro-resumo { 
-                grid-template-columns: repeat(2, 1fr); 
+            .quadro-resumo {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-spacer {
+                display: none;
             }
         }
 
+        /* Celulares (Transforma tabela em Cards sem rolagem lateral) */
         @media (max-width: 768px) {
+            .container {
+                padding: 0 14px 32px 14px;
+            }
+
             header {
                 flex-direction: column-reverse;
-                gap: 15px;
-                padding: 20px 15px;
+                gap: 14px;
+                padding: 16px;
+                margin: 14px 0 22px 0;
             }
-            header > div:first-child { 
-                display: none; 
-            }
+
             #titulo-evento {
-                font-size: 1.25rem;
-                margin: 0;
+                font-size: 1.15rem;
             }
+
             .btn-voltar-dashboard {
                 width: 100%;
                 text-align: center;
-                box-sizing: border-box;
             }
-            .modal-content {
+
+            .quadro-resumo {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-bottom: 22px;
+            }
+
+            .contador {
+                padding: 14px;
+            }
+
+            .contador h3 {
+                font-size: 0.72rem;
+            }
+
+            .contador p {
+                font-size: 1.55rem;
+            }
+
+            .table-responsive {
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                overflow: visible;
+            }
+
+            table, thead, tbody, th, td, tr {
+                display: block;
+                width: 100%;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tbody tr {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                padding: 14px 16px;
+                margin-bottom: 12px;
+                box-shadow: var(--card-shadow);
+            }
+
+            tbody tr:hover {
+                background: #ffffff;
+            }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 0;
+                border-bottom: 1px solid #f1f5f9;
+                font-size: 0.88rem;
+                text-align: right;
+                gap: 10px;
+            }
+
+            td:first-child {
+                display: block;
+                text-align: left;
+                padding-top: 0;
+                padding-bottom: 12px;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            td:first-child::before {
+                display: none;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--secondary-color);
+                font-size: 0.78rem;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                text-align: left;
+                flex-shrink: 0;
+            }
+
+            td:last-child {
+                border-bottom: none;
+                padding-top: 12px;
+                padding-bottom: 0;
+                display: block;
+            }
+
+            td:last-child::before {
+                display: none;
+            }
+
+            td:last-child .btn-confirmar {
+                width: 100%;
+                padding: 11px;
+                font-size: 0.9rem;
+            }
+
+            td.mensagem-vazia {
+                display: block;
+                text-align: center;
                 padding: 20px;
-                margin: 15% auto;
+            }
+
+            td.mensagem-vazia::before {
+                display: none;
             }
         }
 
-        @media (max-width: 480px) {
-            .quadro-resumo { 
-                grid-template-columns: 1fr; 
-                gap: 12px;
+        /* Celulares muito pequenos (320px - 380px) */
+        @media (max-width: 380px) {
+            .quadro-resumo {
+                grid-template-columns: 1fr;
             }
-            .contador {
-                padding: 15px;
+
+            .modal-content {
+                padding: 18px;
             }
-            .contador p {
-                font-size: 1.75rem;
-            }
-            h2 {
-                font-size: 1.1rem;
-                margin: 25px 0 12px 0;
-            }
+
             .modal-buttons {
                 flex-direction: column-reverse;
-                gap: 10px;
-            }
-            .modal-buttons button {
-                width: 100%;
             }
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <header>
-            <div style="width: 135px;"></div>
+            <div class="header-spacer"></div>
             <h1 id="titulo-evento">Gestão de Inscrições: CARREGANDO...</h1>
             <a href="dashboard.html" class="btn-voltar-dashboard">&larr; Voltar para Eventos</a>
         </header>
-        
+
         <h2>Quadro de Resumo</h2>
+
         <div class="quadro-resumo">
             <div class="contador total">
                 <h3>Total de Inscritos</h3>
                 <p id="totalInscritos">0</p>
             </div>
+
             <div class="contador confirmado">
                 <h3>Total Confirmados</h3>
                 <p id="totalConfirmados">0</p>
             </div>
+
             <div class="contador pendente">
                 <h3>Total Pendente</h3>
                 <p id="totalPendente">0</p>
             </div>
+
             <div class="contador cancelado">
                 <h3>Total Cancelado</h3>
                 <p id="totalCancelado">0</p>
@@ -423,17 +603,16 @@
         </div>
 
         <h2>Lista de Inscritos</h2>
-        
-        <!-- CAMPO DE BUSCA / FILTRO ADICIONADO -->
+
         <div class="busca-container">
-            <input type="text" id="inputBusca" onkeyup="filtrarInscricoes()" placeholder="🔍 Buscar atleta por Nome ou CPF...">
+            <input type="text" id="inputBusca" onkeyup="filtrarInscricoes()" placeholder="🔍 Buscar por Nº Ord, Nome, CPF ou Categoria...">
         </div>
 
         <div class="table-responsive">
             <table id="tabelaInscricoes">
                 <thead>
                     <tr>
-                        <th>Atleta</th>
+                        <th>Ord / Atleta / Categoria &amp; Peso</th>
                         <th>CPF</th>
                         <th>Telefone</th>
                         <th>Valor Nominal</th>
@@ -444,20 +623,24 @@
                 <tbody></tbody>
             </table>
         </div>
-    </div> 
+    </div>
 
     <div id="modalConfirmacao" class="modal">
         <div class="modal-content">
             <h3>Confirmação de Pagamento</h3>
+
+            <p>Ordem: <strong id="modalAtletaOrdem"></strong></p>
             <p>Atleta: <strong id="modalAtletaNome"></strong></p>
             <p>CPF: <span id="modalAtletaCPF"></span></p>
+            <p>Categoria / Peso: <strong id="modalAtletaCatPeso"></strong></p>
             <p>Valor Nominal: <span id="modalAtletaValorNominal"></span></p>
+
             <hr>
 
             <form id="formConfirmacao">
-                <input type="hidden" id="modalAtletaCpfData"> 
+                <input type="hidden" id="modalAtletaCpfData">
                 <input type="hidden" id="modalInscricaoId">
-                
+
                 <label for="valorPago">Valor Pago (Real)</label>
                 <input type="number" id="valorPago" step="0.01" required>
 
@@ -471,12 +654,11 @@
             </form>
         </div>
     </div>
-    
+
     <script>
-        // ATENÇÃO: Substitua pelo link gerado na sua IMPLANTAÇÃO do Apps Script!
-        const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyw0f-U7-pfrXI8mDIMwIXO9BAik2q-KMject1HXZ10i7szB6bgdRUYvOihtMPLAnjR/exec"; 
-        
-        let inscricoesData = []; 
+        const APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyw0f-U7-pfrXI8mDIMwIXO9BAik2q-KMject1HXZ10i7szB6bgdRUYvOihtMPLAnjR/exec";
+
+        let inscricoesData = [];
 
         const formatCurrency = (value) => {
             const num = parseFloat(value);
@@ -487,13 +669,17 @@
             try {
                 const response = await fetch(APP_SCRIPT_URL);
                 const csvText = await response.text();
+
                 inscricoesData = parseCSV(csvText);
-                
+
                 renderTabela(inscricoesData);
                 updateContadores(inscricoesData);
+
             } catch (error) {
                 console.error("Erro ao carregar os dados:", error);
-                document.getElementById('tabelaInscricoes').querySelector('tbody').innerHTML = '<tr><td colspan="6" style="text-align: center; color: red;">Erro ao carregar dados do Google Sheets.</td></tr>';
+
+                document.getElementById('tabelaInscricoes').querySelector('tbody').innerHTML =
+                    '<tr><td colspan="6" class="mensagem-vazia" style="text-align: center; color: red;">Erro ao carregar dados do Google Sheets.</td></tr>';
             }
         }
 
@@ -504,6 +690,7 @@
 
             for (let i = 0; i < line.length; i++) {
                 const char = line[i];
+
                 if (char === '"') {
                     inQuotes = !inQuotes;
                 } else if (char === ',' && !inQuotes) {
@@ -513,18 +700,33 @@
                     current += char;
                 }
             }
+
             result.push(current.trim());
             return result;
         }
 
+        function normalizarTexto(txt) {
+            return (txt || '')
+                .toUpperCase()
+                .replace(/"/g, '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
         function parseCSV(csv) {
             const lines = csv.split(/\r?\n/).filter(line => line.trim() !== '');
+
             if (lines.length < 2) return [];
 
-            const headers = splitCSVLine(lines[0]).map(h => h.toUpperCase().replace(/"/g, ''));
+            const headers = splitCSVLine(lines[0]).map(h => normalizarTexto(h));
+
             const data = [];
 
-            // Mapeamento baseado no cabeçalho fixado enviado pelo doGet
+            // Coluna B (índice 1) para número de ordem
+            let idxOrdem = headers.findIndex(h => h === 'ORD' || h === 'N ORD' || h === 'NUMERO' || h === 'ORDEM');
+            if (idxOrdem === -1 && headers.length > 1) idxOrdem = 1;
+
             const idxNome = headers.indexOf('NOME COMPLETO');
             const idxCpf = headers.indexOf('CPF');
             const idxCelular = headers.indexOf('CELULAR');
@@ -532,78 +734,130 @@
             const idxStatus = headers.indexOf('STATUS DO PAGAMENTO');
             const idxIdGerado = headers.indexOf('ID_GERADO');
 
+            // Coluna M (índice 12) = Categoria | Coluna N (índice 13) = Peso
+            let idxCategoria = headers.findIndex(h => h.includes('CATEGORIA'));
+            if (idxCategoria === -1 && headers.length > 12) idxCategoria = 12;
+
+            let idxPeso = headers.findIndex(h => h === 'PESO' || h.includes('DIVISAO DE PESO') || h.includes('CATEGORIA DE PESO'));
+            if (idxPeso === -1 && headers.length > 13) idxPeso = 13;
+
             for (let i = 1; i < lines.length; i++) {
                 const values = splitCSVLine(lines[i]);
-                if (values.length < headers.length) continue;
 
-                let rawValor = values[idxValor] || '0';
-                let cleanValor = rawValor.replace('R$', '').trim().replace(',', '.');
+                if (values.length < 2) continue;
+
+                const ordemRaw = (idxOrdem !== -1 && values[idxOrdem])
+                    ? values[idxOrdem].replace(/"/g, '').trim()
+                    : String(i);
+
+                let rawValor = (idxValor !== -1 && values[idxValor]) ? values[idxValor] : '0';
+                let cleanValor = rawValor.replace(/"/g, '').replace('R$', '').trim().replace(/\./g, '').replace(',', '.');
                 const valorNominal = parseFloat(cleanValor) || 0.00;
 
-                let status = values[idxStatus] ? values[idxStatus].replace(/"/g, '').trim() : 'Pendente';
-                
+                let status = (idxStatus !== -1 && values[idxStatus])
+                    ? values[idxStatus].replace(/"/g, '').trim()
+                    : 'Pendente';
+
+                const categoriaRaw = (idxCategoria !== -1 && values[idxCategoria])
+                    ? values[idxCategoria].replace(/"/g, '').trim()
+                    : '';
+
+                const pesoRaw = (idxPeso !== -1 && values[idxPeso])
+                    ? values[idxPeso].replace(/"/g, '').trim()
+                    : '';
+
                 data.push({
                     id: i,
-                    linhaPlanilha: values[idxIdGerado], 
-                    atleta: values[idxNome].replace(/"/g, '') || 'N/A',
-                    cpf: values[idxCpf].replace(/"/g, '') || 'N/A',
-                    telefone: values[idxCelular].replace(/"/g, '') || 'N/A',
+                    ordem: ordemRaw || String(i),
+                    linhaPlanilha: (idxIdGerado !== -1 && values[idxIdGerado]) ? values[idxIdGerado].replace(/"/g, '').trim() : '',
+                    atleta: (idxNome !== -1 && values[idxNome]) ? values[idxNome].replace(/"/g, '').trim() || 'N/A' : 'N/A',
+                    cpf: (idxCpf !== -1 && values[idxCpf]) ? values[idxCpf].replace(/"/g, '').trim() || 'N/A' : 'N/A',
+                    telefone: (idxCelular !== -1 && values[idxCelular]) ? values[idxCelular].replace(/"/g, '').trim() || 'N/A' : 'N/A',
+                    categoria: categoriaRaw || 'Não informada',
+                    peso: pesoRaw || 'Não informado',
                     valorNominal: valorNominal,
-                    status: status
+                    status: status || 'Pendente'
                 });
             }
+
             return data;
         }
 
         function renderTabela(data) {
             const tbody = document.getElementById('tabelaInscricoes').querySelector('tbody');
-            tbody.innerHTML = ''; 
+
+            tbody.innerHTML = '';
 
             if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--secondary-color);">Nenhum atleta encontrado.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="mensagem-vazia" style="text-align: center; color: var(--secondary-color);">Nenhum atleta encontrado.</td></tr>';
                 return;
             }
 
             data.forEach(item => {
                 const statusLower = item.status.toLowerCase();
                 const isConfirmado = statusLower === 'confirmado';
-                const statusClass = isConfirmado ? 'status-confirmado' : (statusLower === 'cancelado' ? 'status-cancelado' : 'status-pendente');
-                
+
+                const statusClass = isConfirmado
+                    ? 'status-confirmado'
+                    : (statusLower === 'cancelado' ? 'status-cancelado' : 'status-pendente');
+
                 const buttonHtml = isConfirmado
                     ? '<button class="btn-confirmar" disabled>Confirmado</button>'
                     : `<button class="btn-confirmar" onclick="abrirModal(${item.id})">Confirmar Inscrição</button>`;
 
                 const row = tbody.insertRow();
+
                 row.setAttribute('data-id', item.id);
+                row.setAttribute('data-ordem', item.ordem);
                 row.setAttribute('data-linha', item.linhaPlanilha);
                 row.setAttribute('data-atleta', item.atleta);
                 row.setAttribute('data-cpf', item.cpf);
-                row.setAttribute('data-valor', item.valorNominal); 
-                
+                row.setAttribute('data-catpeso', `${item.categoria} • ${item.peso}`);
+                row.setAttribute('data-valor', item.valorNominal);
+
                 row.innerHTML = `
-                    <td>${item.atleta}</td>
-                    <td>${item.cpf}</td>
-                    <td>${item.telefone}</td>
-                    <td>${formatCurrency(item.valorNominal)}</td>
-                    <td><span class="${statusClass}">${item.status}</span></td>
+                    <td>
+                        <div class="atleta-info">
+                            <span class="atleta-nome">${item.atleta}</span>
+                            <div class="atleta-sublinha">
+                                <span class="badge-ordem">Ord: ${item.ordem}</span>
+                                <span class="badge-info"><strong>Categoria:</strong> ${item.categoria}</span>
+                                <span class="badge-info"><strong>Peso:</strong> ${item.peso}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td data-label="CPF">${item.cpf}</td>
+                    <td data-label="Telefone">${item.telefone}</td>
+                    <td data-label="Valor Nominal">${formatCurrency(item.valorNominal)}</td>
+                    <td data-label="Status"><span class="${statusClass}">${item.status}</span></td>
                     <td>${buttonHtml}</td>
                 `;
             });
         }
 
-        /* FUNÇÃO DE FILTRO ADICIONADA */
         function filtrarInscricoes() {
             const termoBusca = document.getElementById('inputBusca').value.toLowerCase().trim();
+
             const dadosFiltrados = inscricoesData.filter(item => {
+                const ordem = item.ordem.toLowerCase();
                 const atleta = item.atleta.toLowerCase();
                 const cpf = item.cpf.toLowerCase();
-                return atleta.includes(termoBusca) || cpf.includes(termoBusca);
+                const categoria = item.categoria.toLowerCase();
+                const peso = item.peso.toLowerCase();
+
+                return ordem.includes(termoBusca) ||
+                       atleta.includes(termoBusca) ||
+                       cpf.includes(termoBusca) ||
+                       categoria.includes(termoBusca) ||
+                       peso.includes(termoBusca);
             });
+
             renderTabela(dadosFiltrados);
         }
 
         function updateContadores(data) {
             let total = data.length;
+
             let confirmado = data.filter(item => item.status.toLowerCase() === 'confirmado').length;
             let cancelado = data.filter(item => item.status.toLowerCase() === 'cancelado').length;
             let pendente = total - confirmado - cancelado;
@@ -616,40 +870,50 @@
 
         function abrirModal(id) {
             const row = document.querySelector(`tr[data-id="${id}"]`);
+
             if (!row) return;
 
             document.getElementById('modalInscricaoId').value = id;
+            document.getElementById('modalAtletaOrdem').textContent = row.getAttribute('data-ordem');
             document.getElementById('modalAtletaNome').textContent = row.getAttribute('data-atleta');
             document.getElementById('modalAtletaCPF').textContent = row.getAttribute('data-cpf');
-            document.getElementById('modalAtletaCpfData').value = row.getAttribute('data-linha'); 
+            document.getElementById('modalAtletaCatPeso').textContent = row.getAttribute('data-catpeso');
+            document.getElementById('modalAtletaCpfData').value = row.getAttribute('data-linha');
 
             const valorNominal = parseFloat(row.getAttribute('data-valor'));
+
             document.getElementById('modalAtletaValorNominal').textContent = formatCurrency(valorNominal);
-            
             document.getElementById('valorPago').value = valorNominal.toFixed(2);
-            document.getElementById('tipoPagamento').value = ''; 
-            document.getElementById('modalConfirmacao').style.display = 'flex'; // Mudado para flex para alinhar corretamente com o novo CSS do modal
+            document.getElementById('tipoPagamento').value = '';
+
+            document.getElementById('modalConfirmacao').style.display = 'flex';
         }
 
         function fecharModal() {
             document.getElementById('modalConfirmacao').style.display = 'none';
         }
 
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('modalConfirmacao');
+            if (event.target === modal) {
+                fecharModal();
+            }
+        });
+
         document.getElementById('formConfirmacao').addEventListener('submit', async function(event) {
             event.preventDefault();
 
-            const id = document.getElementById('modalInscricaoId').value;
-            const líneaId = document.getElementById('modalAtletaCpfData').value;
+            const lineaId = document.getElementById('modalAtletaCpfData').value;
             const valorPago = document.getElementById('valorPago').value;
             const tipoPagamento = document.getElementById('tipoPagamento').value;
-            
-            // Parametros urlencoded estritos que ativam a função exata no Apps Script
+
             const urlParams = new URLSearchParams();
-            urlParams.append('linhaId', líneaId); 
+
+            urlParams.append('linhaId', lineaId);
             urlParams.append('statusNovo', 'Confirmado');
-            urlParams.append('valorAlterado', valorPago.replace('.', ',')); 
+            urlParams.append('valorAlterado', valorPago.replace('.', ','));
             urlParams.append('descricao', tipoPagamento);
-            urlParams.append('function', 'updateStatus'); 
+            urlParams.append('function', 'updateStatus');
 
             try {
                 const response = await fetch(APP_SCRIPT_URL, {
@@ -657,40 +921,41 @@
                     body: urlParams,
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
                 });
-                
+
                 const txt = await response.text();
+
                 let result;
-                
+
                 try {
                     result = JSON.parse(txt);
                 } catch(e) {
-                    // Fallback para lidar com restrições e redirecionamentos do Google
                     if (txt.includes("sucesso") || response.ok) {
                         result = { resultado: 'sucesso' };
                     } else {
                         throw new Error("Erro de resposta");
                     }
                 }
-                
+
                 if (result.resultado === 'sucesso') {
                     alert("✅ Confirmado!");
                     fecharModal();
-                    carregarInscricoes(); // Atualiza a tabela na hora
+                    carregarInscricoes();
                 } else {
                     alert("❌ Erro do Servidor: " + result.mensagem);
                 }
-                
+
             } catch (error) {
                 console.error(error);
                 alert("⚠️ A requisição foi enviada. Atualizando dados para confirmar alterações...");
                 fecharModal();
-                setTimeout(() => { carregarInscricoes(); }, 1500); 
+                setTimeout(() => { carregarInscricoes(); }, 1500);
             }
         });
 
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const eventoKey = urlParams.get('evento');
+
             const eventos = {
                 'bbc_open': 'BBC OPEN',
                 'EMA_CUP': 'EMA CUP',
@@ -698,8 +963,10 @@
                 'senogi_patos': 'SENOGI PATOS',
                 'open_currais': 'OPEN CURRAIS NOVOS'
             };
-            
-            document.getElementById('titulo-evento').textContent = `Gestão de Inscrições: ${eventos[eventoKey] || 'COPA ARMADURA DE JIU JITSU'}`;
+
+            document.getElementById('titulo-evento').textContent =
+                `Gestão de Inscrições: ${eventos[eventoKey] || 'COPA ARMADURA DE JIU JITSU'}`;
+
             carregarInscricoes();
         });
     </script>
