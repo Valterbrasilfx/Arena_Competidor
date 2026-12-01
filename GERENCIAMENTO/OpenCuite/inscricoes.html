@@ -386,8 +386,11 @@
                 const isConfirmado = statusLower === 'confirmado';
                 const statusClass = isConfirmado ? 'status-confirmado' : (statusLower === 'cancelado' ? 'status-cancelado' : 'status-pendente');
                 
-                // ALTERAÇÃO: Todos os botões ficam permanentemente desativados
-                const buttonHtml = '<button class="btn-confirmar" disabled>Inscrições Encerradas</button>';
+                const buttonHtml = isConfirmado
+                    ? '<button class="btn-confirmar" disabled>Já confirmado</button>'
+                    : (statusLower === 'cancelado'
+                        ? '<button class="btn-confirmar" disabled>Inscrição cancelada</button>'
+                        : `<button class="btn-confirmar" type="button" onclick="abrirModal(${item.id})">Confirmar pagamento</button>`);
 
                 const row = tbody.insertRow();
                 row.setAttribute('data-id', item.id);
@@ -420,9 +423,20 @@
         }
 
         function abrirModal(id) {
-            // ALTERAÇÃO: Bloqueado a abertura do modal
-            alert("As confirmações de inscrições foram encerradas.");
-            return;
+            const item = inscricoesData.find(inscricao => inscricao.id === Number(id));
+            if (!item) {
+                alert("Não foi possível localizar esta inscrição.");
+                return;
+            }
+
+            document.getElementById('modalAtletaNome').textContent = item.atleta;
+            document.getElementById('modalAtletaCPF').textContent = item.cpf;
+            document.getElementById('modalAtletaValorNominal').textContent = formatCurrency(item.valorNominal);
+            document.getElementById('modalAtletaCpfData').value = item.cpf;
+            document.getElementById('modalInscricaoId').value = item.linhaPlanilha || item.id;
+            document.getElementById('valorPago').value = item.valorNominal.toFixed(2);
+            document.getElementById('tipoPagamento').value = '';
+            document.getElementById('modalConfirmacao').style.display = 'block';
         }
 
         function fecharModal() {
@@ -431,8 +445,60 @@
 
         document.getElementById('formConfirmacao').addEventListener('submit', async function(event) {
             event.preventDefault();
-            // ALTERAÇÃO: Previne o envio caso o modal seja acionado manualmente
-            alert("As confirmações de inscrições estão encerradas.");
+
+            const submitButton = this.querySelector('button[type="submit"]');
+            const valorPago = document.getElementById('valorPago').value;
+            const observacao = document.getElementById('tipoPagamento').value.trim();
+            const cpf = document.getElementById('modalAtletaCpfData').value;
+            const inscricaoId = document.getElementById('modalInscricaoId').value;
+
+            if (!valorPago || Number(valorPago) < 0 || !observacao) {
+                alert("Informe um valor pago válido e a observação.");
+                return;
+            }
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando...";
+
+            try {
+                // O Apps Script precisa ter uma função doPost(e) que receba
+                // estes campos e atualize a linha correspondente na planilha.
+                const dados = new URLSearchParams({
+                    action: 'confirmar',
+                    inscricaoId: inscricaoId,
+                    cpf: cpf,
+                    valorPago: valorPago,
+                    observacao: observacao
+                });
+
+                const response = await fetch(APP_SCRIPT_URL, {
+                    method: 'POST',
+                    body: dados
+                });
+
+                const respostaTexto = await response.text();
+                let resultado;
+
+                try {
+                    resultado = JSON.parse(respostaTexto);
+                } catch (_) {
+                    throw new Error("O servidor não retornou uma confirmação válida. Verifique se o Apps Script possui uma função doPost(e) configurada.");
+                }
+
+                if (!response.ok || resultado.success !== true) {
+                    throw new Error(resultado.message || "Não foi possível registrar a confirmação.");
+                }
+
+                alert("Pagamento confirmado com sucesso!");
+                fecharModal();
+                await carregarInscricoes();
+            } catch (error) {
+                console.error("Erro ao confirmar inscrição:", error);
+                alert(error.message || "Erro ao enviar a confirmação. Tente novamente.");
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Confirmar Inscrição";
+            }
         });
 
         document.addEventListener('DOMContentLoaded', () => {
