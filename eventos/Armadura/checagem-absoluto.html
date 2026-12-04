@@ -115,6 +115,28 @@
             color: #374151;
         }
 
+        /* Estilos para o badge de status de pagamento */
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+        .status-pago {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .status-pendente {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .status-outro {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+
         .link-voltar {
             display: block; width: fit-content; margin: 40px auto;
             padding: 14px 30px; background-color: #111827; color: #fff;
@@ -127,7 +149,7 @@
         @media (max-width: 768px) {
             thead { display: none; }
             tr { display: block; padding: 10px 0; border-bottom: 1px solid #eee; }
-            td { display: flex; justify-content: space-between; padding: 5px 0; text-align: right; }
+            td { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; text-align: right; }
             td::before { content: attr(data-label); font-weight: 700; color: var(--text-secondary); float: left; margin-right: 10px; }
         }
     </style>
@@ -159,6 +181,18 @@
             return lines.map(line => line.split(regex).map(field => field.replace(/^"|"$/g, '').trim()));
         }
 
+        // Define a cor da tag de acordo com o texto da coluna R
+        function getStatusClass(status) {
+            const s = status.toUpperCase();
+            if (s.includes('PAGO') || s.includes('CONFIRMADO') || s.includes('OK') || s.includes('ISENTO')) {
+                return 'status-pago';
+            }
+            if (s.includes('PENDENTE') || s.includes('AGUARDANDO') || s.includes('NÃO')) {
+                return 'status-pendente';
+            }
+            return 'status-outro';
+        }
+
         async function fetchAndProcessData() {
             try {
                 const response = await fetch(CSV_URL);
@@ -177,7 +211,8 @@
                     faixa: headers.indexOf('SUA FAIXA'),
                     cat: headers.indexOf('SUA CATEGORIA'),
                     sexo: headers.indexOf('SEXO'),
-                    abs: headers.indexOf('ABSOLUTO')
+                    abs: headers.indexOf('ABSOLUTO'),
+                    pagamento: 17 // Coluna R corresponde ao índice 17 (A=0, B=1 ... R=17)
                 };
 
                 if (idx.abs === -1) {
@@ -226,10 +261,10 @@
                         faixa: faixaFinal,
                         categoria: categoriaFinal,
                         sexo: sexoOriginal.includes('FEMININO') || sexoOriginal === 'F' ? 'FEMININO' : 'MASCULINO',
-                        absoluto: (row[idx.abs] || '').toUpperCase().trim()
+                        absoluto: (row[idx.abs] || '').toUpperCase().trim(),
+                        pagamento: (row[idx.pagamento] || 'PENDENTE').trim()
                     };
                 }).filter(atleta => {
-                    // Filtra apenas quem está no absoluto (marcou SIM)
                     return atleta.absoluto === 'SIM';
                 });
 
@@ -282,6 +317,7 @@
                                         <th>ORD</th>
                                         <th>Atleta</th>
                                         <th>Equipe</th>
+                                        <th>Pagamento</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -290,6 +326,11 @@
                                             <td data-label="ORD"><span class="ord-badge">${a.ord}</span></td>
                                             <td data-label="Atleta">${a.nome}</td>
                                             <td data-label="Equipe">${a.equipe}</td>
+                                            <td data-label="Pagamento">
+                                                <span class="status-badge ${getStatusClass(a.pagamento)}">
+                                                    ${a.pagamento}
+                                                </span>
+                                            </td>
                                         </tr>
                                     `).join('')}
                                 </tbody>
