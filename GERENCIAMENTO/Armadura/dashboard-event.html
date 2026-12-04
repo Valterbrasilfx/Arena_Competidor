@@ -5,85 +5,76 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel de Gestão de Eventos</title>
     <style>
-        /* Variáveis de Cores (Mantidas) */
         :root {
-            --primary-color: #007bff; /* Azul Principal */
+            --primary-color: #007bff;
             --primary-dark: #0056b3;
-            --secondary-color: #6c757d; /* Cinza para o botão Voltar */
-            --success-color: #28a745; 
-            --warning-color: #ffc107; 
-            --danger-color: #dc3545; 
-            --background-color: #f8f9fa; 
-            --text-dark: #343a40; /* Corrigido de 343a0 para 343a40 */
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-dark: #343a40;
         }
 
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: var(--background-color); 
-            margin: 0; 
-            padding: 0; /* Remove padding do body para gerenciar com o container */
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
             color: var(--text-dark);
-            box-sizing: border-box;
         }
 
-        /* HEADER & TÍTULO CENTRALIZADO */
-        header { 
+        header {
             background-color: #ffffff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
-            padding: 30px 20px 15px; /* Ajustei o padding horizontal */
-            margin-bottom: 50px; 
-            
-            display: flex; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 30px 20px 15px;
+            margin-bottom: 50px;
+            display: flex;
             flex-direction: column;
-            align-items: center; 
+            align-items: center;
             text-align: center;
-            
-            border-radius: 0 0 8px 8px; /* Mantém a borda na parte de baixo */
-            position: relative; /* Para posicionar o botão de voltar */
+            border-radius: 0 0 8px 8px;
+            position: relative;
         }
 
-        /* ESTILO DA LOGO */
-        .header-logo {
-            margin-bottom: 10px; 
-        }
+        .header-logo { margin-bottom: 10px; }
+
         .header-logo img {
-            width: 250px; 
+            width: 250px;
             height: auto;
-            max-width: 100%; /* Garante que não ultrapasse a largura do pai */
+            max-width: 100%;
         }
 
         #titulo-principal {
             color: var(--primary-dark);
             font-size: 2rem;
-            margin: 10px 0 0; 
+            margin: 10px 0 0;
             font-weight: 700;
         }
-        
-        /* O botão de voltar (AGORA RESPONSIVO) */
+
         .btn-voltar-dashboard {
-             display: inline-block; /* Tornamos ele visível */
-             position: absolute; /* Posição absoluta para ficar no canto */
-             top: 20px;
-             left: 20px;
-             
-             background-color: var(--secondary-color);
-             color: white;
-             padding: 8px 15px;
-             text-decoration: none;
-             border-radius: 5px;
-             font-weight: 500;
-             transition: background-color 0.3s;
-             white-space: nowrap;
-        }
-        .btn-voltar-dashboard:hover {
-            background-color: #5a6268;
+            display: inline-block;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+            white-space: nowrap;
         }
 
-        /* CONTAINER PRINCIPAL E GRID DE OPÇÕES */
+        .btn-voltar-dashboard:hover { background-color: #5a6268; }
+
         .container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 0 20px 20px; /* Ajustei padding para telas menores */
+            padding: 0 20px 20px;
         }
 
         h2 {
@@ -95,13 +86,11 @@
 
         .opcoes-grid {
             display: grid;
-            /* Grid Flexível: minmax de 250px é adequado */
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 30px;
             margin-top: 30px;
         }
 
-        /* ESTILO DOS CARDS DE OPÇÃO (Mantidos) */
         .card-opcao {
             background-color: #ffffff;
             padding: 30px;
@@ -109,9 +98,9 @@
             box-shadow: 0 6px 15px rgba(0,0,0,0.1);
             text-align: center;
             transition: transform 0.3s, box-shadow 0.3s;
-            text-decoration: none; 
+            text-decoration: none;
             color: var(--text-dark);
-            border-bottom: 5px solid var(--primary-color); 
+            border-bottom: 5px solid var(--primary-color);
         }
 
         .card-opcao:hover {
@@ -130,7 +119,6 @@
             font-size: 0.9em;
         }
 
-        /* Cores e Ícones (Mantidos) */
         .icon {
             font-size: 3em;
             display: block;
@@ -143,73 +131,51 @@
         .financeiro .icon { color: var(--success-color); }
         .financeiro { border-bottom-color: var(--success-color); }
 
-        .medalhas .icon { color: #8e44ad; } 
-        .medalhas { border-bottom-color: #8e44ad; } 
-        
-        /* --- MÍDIA QUERIES PARA RESPONSIVIDADE --- */
+        .medalhas .icon { color: #8e44ad; }
+        .medalhas { border-bottom-color: #8e44ad; }
 
-        /* Telas Médias (Tablets e alguns Laptops) */
+        /* Novo módulo: Inscrições por Equipe */
+        .inscricoes-equipe .icon { color: #8e44ad; }
+        .inscricoes-equipe { border-bottom-color: #8e44ad; }
+
         @media (max-width: 992px) {
-            .header-logo img {
-                width: 200px; /* Logo um pouco menor */
-            }
-            #titulo-principal {
-                font-size: 1.8rem; /* Título menor */
-            }
-            .opcoes-grid {
-                /* Reduz o gap para telas médias */
-                gap: 20px; 
-            }
+            .header-logo img { width: 200px; }
+            #titulo-principal { font-size: 1.8rem; }
+            .opcoes-grid { gap: 20px; }
         }
 
-        /* Telas Pequenas (Celulares) */
         @media (max-width: 576px) {
-            header {
-                /* Aumenta o padding vertical para dar espaço ao botão "Voltar" no topo */
-                padding: 60px 20px 15px; 
-            }
-            
+            header { padding: 60px 20px 15px; }
+
             .btn-voltar-dashboard {
-                /* Posiciona melhor o botão Voltar no celular, sem colidir com a logo */
-                top: 15px; 
+                top: 15px;
                 left: 10px;
                 padding: 6px 12px;
                 font-size: 0.9rem;
             }
 
-            .header-logo img {
-                width: 180px; /* Logo menor no celular */
-            }
-            
+            .header-logo img { width: 180px; }
+
             #titulo-principal {
-                font-size: 1.5rem; /* Título bem menor no celular */
-                /* Adiciona padding horizontal para evitar quebras de linha estranhas */
-                padding: 0 10px; 
+                font-size: 1.5rem;
+                padding: 0 10px;
             }
 
-            .container {
-                padding: 0 10px 10px; /* Reduz o padding lateral */
-            }
-            
+            .container { padding: 0 10px 10px; }
+
             h2 {
                 font-size: 1.5rem;
-                text-align: center; /* Centraliza o título da seção */
+                text-align: center;
                 margin-bottom: 20px;
             }
 
             .opcoes-grid {
-                /* Garante que em celular o minmax de 250px força 1 coluna */
-                grid-template-columns: 1fr; 
+                grid-template-columns: 1fr;
                 gap: 15px;
             }
 
-            .card-opcao {
-                padding: 20px; /* Reduz o padding interno dos cards */
-            }
-            
-            .card-opcao h3 {
-                font-size: 1.3rem;
-            }
+            .card-opcao { padding: 20px; }
+            .card-opcao h3 { font-size: 1.3rem; }
         }
     </style>
 </head>
@@ -219,29 +185,33 @@
 
         <div class="header-logo">
             <img src="../img/arena_competidor_chaveamento.png" alt="Logo do Evento">
-        </div> 
-        
+        </div>
+
         <h1 id="titulo-principal">Painel de Gestão de Eventos</h1>
     </header>
 
     <div class="container">
         <h2>Selecione o Módulo de Gestão</h2>
-        
+
         <div class="opcoes-grid">
-            
+
             <a href="inscricoes.html" class="card-opcao inscricoes">
                 <span class="icon">📝</span>
                 <h3>Gestão de Inscrições</h3>
                 <p>Confirmação de pagamentos e listagem de atletas.</p>
             </a>
-            
+
             <a href="financeiro.html" class="card-opcao financeiro">
                 <span class="icon">💰</span>
                 <h3>Financeiro</h3>
                 <p>Controle de receitas, despesas e relatórios.</p>
             </a>
-            
-          
+
+            <a href="confirmado.html" class="card-opcao inscricoes-equipe">
+                <span class="icon">👥</span>
+                <h3>Inscrições por Equipe</h3>
+                <p>Consulte os atletas inscritos, organizados por equipe e professor.</p>
+            </a>
 
         </div>
     </div>
