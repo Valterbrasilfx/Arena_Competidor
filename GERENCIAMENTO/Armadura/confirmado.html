@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checagem por Equipes | Arena Competidor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #64748b;
+            --success-color: #16a34a;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --background-color: #f8fafc;
+            --text-dark: #0f172a;
+            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --modal-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            width: min(1200px, calc(100% - 40px));
+            margin: 20px auto 30px;
+            padding: 18px 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        header a { display: inline-flex; align-items: center; justify-content: center; }
+        header img { max-width: 230px; width: 80%; height: auto; }
+
+        .main-content {
+            width: min(1200px, calc(100% - 40px));
+            margin: 0 auto;
+            padding-bottom: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--text-dark);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            margin: 0 0 28px;
+            line-height: 1.2;
+        }
+
+        .accordion-item {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .accordion-header {
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            transition: background .2s ease;
+        }
+
+        .accordion-header:hover { background: #f8fafc; }
+
+        .team-info { min-width: 0; }
+        .team-info h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+        }
+
+        .team-info p {
+            font-size: .82rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin: 5px 0 0;
+            text-transform: uppercase;
+            letter-spacing: .045em;
+        }
+
+        .accordion-header::after {
+            content: '+';
+            flex: 0 0 auto;
+            font-size: 1.5rem;
+            line-height: 1;
+            color: var(--secondary-color);
+        }
+
+        .accordion-header.active::after { content: '−'; }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease-out;
+            background: #fff;
+        }
+
+        .accordion-content.open {
+            max-height: 15000px;
+            padding: 0 24px 24px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .professor-section {
+            margin-top: 22px;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 14px;
+            margin-bottom: 20px;
+        }
+
+        .professor-name {
+            font-size: .92rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 13px 14px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: .88rem;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--secondary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: .72rem;
+            letter-spacing: .045em;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        tbody tr { transition: background-color .15s ease; }
+        tbody tr:hover { background: #f8fafc; }
+        tbody tr:last-child td { border-bottom: none; }
+
+        .ord-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: .78rem;
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .status-pendente, .status-confirmado, .status-cancelado {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px 11px;
+            border-radius: 9999px;
+            font-size: .76rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-pendente { background: #fef3c7; color: var(--warning-color); }
+        .status-confirmado { background: #dcfce7; color: var(--success-color); }
+        .status-cancelado { background: #fee2e2; color: var(--danger-color); }
+
+        .link-voltar {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 28px;
+            padding: 12px 22px;
+            background: var(--primary-color);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 650;
+            font-size: .9rem;
+            transition: all .2s ease;
+            box-shadow: 0 1px 2px rgb(0 0 0 / .05);
+        }
+
+        .link-voltar:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        #loading-message {
+            padding: 35px 18px;
+            font-weight: 650;
+            color: var(--primary-color);
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                width: calc(100% - 28px);
+                margin: 14px auto 22px;
+                padding: 14px;
+            }
+
+            header img { max-width: 190px; }
+
+            .main-content {
+                width: calc(100% - 28px);
+                padding-bottom: 30px;
+            }
+
+            h1 { margin-bottom: 22px; }
+
+            .accordion-header { padding: 16px; }
+            .team-info h2 { font-size: 1.05rem; }
+            .accordion-content.open { padding: 0 14px 16px; }
+
+            .professor-section {
+                margin-top: 18px;
+                padding-left: 10px;
+            }
+
+            table, thead, tbody, th, td, tr { display: block; width: 100%; }
+            thead { display: none; }
+
+            tbody tr {
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 10px 13px;
+                margin-bottom: 10px;
+                box-shadow: var(--card-shadow);
+            }
+
+            tbody tr:hover { background: #fff; }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 8px 0;
+                border-bottom: 1px solid #f1f5f9;
+                font-size: .85rem;
+                text-align: right;
+                overflow-wrap: anywhere;
+            }
+
+            td::before {
+                content: attr(data-label);
+                flex: 0 0 auto;
+                font-weight: 700;
+                color: var(--secondary-color);
+                font-size: .72rem;
+                text-transform: uppercase;
+                letter-spacing: .025em;
+                text-align: left;
+            }
+
+            td:last-child { border-bottom: none; }
+        }
+
+        @media (max-width: 380px) {
+            .main-content, header { width: calc(100% - 20px); }
+            .accordion-header { padding: 14px 12px; }
+            .accordion-content.open { padding-left: 10px; padding-right: 10px; }
+            .professor-section { padding-left: 8px; }
+            td { font-size: .8rem; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="../../index.html"><img src="../../img/arena2.png" alt="Arena Competidor Logo"></a>
+    </header>
+
+    <div class="main-content">
+        <h1>Checagem por Equipes</h1>
+        <div id="loading-message">Sincronizando banco de dados...</div>
+        <div id="listaEquipes"></div>
+        <a href="checagem.html" class="link-voltar">Voltar para Opções</a>
+    </div>
+
+    <script>
+        const CSV_URL = 'https://script.google.com/macros/s/AKfycbyw0f-U7-pfrXI8mDIMwIXO9BAik2q-KMject1HXZ10i7szB6bgdRUYvOihtMPLAnjR/exec';
+        
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let char of line) {
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        async function fetchAndProcessData() {
+            try {
+                const response = await fetch(CSV_URL);
+                const csvText = await response.text();
+                const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== '');
+                
+                const headers = parseCSVLine(lines[0]).map(h => h.toUpperCase());
+                
+                const idx = {
+                    ord: headers.indexOf('ORD'),
+                    nome: headers.indexOf('NOME COMPLETO'),
+                    equipe: headers.indexOf('SUA EQUIPE'),
+                    professor: headers.findIndex(h => h.includes('PROFESSOR')),
+                    faixa: headers.indexOf('SUA FAIXA'),
+                    peso: headers.indexOf('SEU PESO'),
+                    categoria: headers.indexOf('SUA CATEGORIA'),
+                    statusPagamento: headers.findIndex(h => h.includes('STATUS') && h.includes('PAGAMENTO'))
+                };
+
+                const data = lines.slice(1).map(line => {
+                    const values = parseCSVLine(line);
+                    return {
+                        ord: values[idx.ord] || '-',
+                        nome: values[idx.nome] || '',
+                        equipe: values[idx.equipe] || 'SEM EQUIPE',
+                        professor: values[idx.professor] || 'NÃO INFORMADO',
+                        faixa: values[idx.faixa] || '',
+                        peso: values[idx.peso] || '',
+                        categoria: values[idx.categoria] || '',
+                        statusPagamento: (idx.statusPagamento !== -1 && values[idx.statusPagamento])
+                            ? values[idx.statusPagamento].replace(/"/g, '').trim()
+                            : 'Pendente'
+                    };
+                });
+
+                renderEquipes(data);
+            } catch (error) {
+                document.getElementById('loading-message').textContent = '❌ Erro ao carregar dados.';
+                console.error(error);
+            }
+        }
+        
+        function renderEquipes(data) {
+            const container = document.getElementById('listaEquipes');
+            container.innerHTML = '';
+            document.getElementById('loading-message').style.display = 'none';
+            const estrutura = {};
+
+            data.forEach(atleta => {
+                const equipe = atleta.equipe;
+                const professor = atleta.professor;
+
+                if (!estrutura[equipe]) estrutura[equipe] = { total: 0, professores: {} };
+                if (!estrutura[equipe].professores[professor]) estrutura[equipe].professores[professor] = [];
+                
+                estrutura[equipe].professores[professor].push(atleta);
+                estrutura[equipe].total++;
+            });
+
+            const equipesOrdenadas = Object.keys(estrutura).sort();
+
+            if (equipesOrdenadas.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary);">Nenhum atleta encontrado.</p>';
+                return;
+            }
+
+            equipesOrdenadas.forEach(nomeEquipe => {
+                const infoEquipe = estrutura[nomeEquipe];
+                const item = document.createElement('div');
+                item.className = 'accordion-item';
+                
+                let htmlProfessores = '';
+                const professoresOrdenados = Object.keys(infoEquipe.professores).sort();
+
+                professoresOrdenados.forEach(prof => {
+                    htmlProfessores += `
+                        <div class="professor-section">
+                            <div class="professor-name">Professor: ${prof}</div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ORD</th>
+                                        <th>Atleta</th>
+                                        <th>Faixa</th>
+                                        <th>Peso</th>
+                                        <th>Categoria</th>
+                                        <th>Status do Pagamento</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${infoEquipe.professores[prof].map(a => {
+                                        return `
+                                        <tr>
+                                            <td data-label="ORD"><span class="ord-badge">${a.ord}</span></td>
+                                            <td data-label="Atleta">${a.nome}</td>
+                                            <td data-label="Faixa">${a.faixa}</td>
+                                            <td data-label="Peso">${a.peso}</td>
+                                            <td data-label="Categoria">${a.categoria}</td>
+                                            <td data-label="Pagamento">${(() => {
+                                                const status = (a.statusPagamento || 'Pendente').trim().toLowerCase();
+                                                const classe = status === 'confirmado' ? 'status-confirmado' : (status === 'cancelado' ? 'status-cancelado' : 'status-pendente');
+                                                const texto = status ? status.charAt(0).toUpperCase() + status.slice(1) : 'Pendente';
+                                                return `<span class="${classe}">${texto}</span>`;
+                                            })()}</td>
+                                        </tr>
+                                        `;}).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                });
+
+                item.innerHTML = `
+                    <div class="accordion-header" onclick="toggleAcc(this)">
+                        <div class="team-info">
+                            <h2>${nomeEquipe}</h2>
+                            <p>${infoEquipe.total} Atleta(s) Inscrito(s)</p>
+                        </div>
+                    </div>
+                    <div class="accordion-content">${htmlProfessores}</div>
+                `; 
+                container.appendChild(item);
+            });
+        }
+        
+        function toggleAcc(el) {
+            const content = el.nextElementSibling;
+            const isActive = el.classList.contains('active');
+
+            document.querySelectorAll('.accordion-header').forEach(header => {
+                header.classList.remove('active');
+                header.nextElementSibling.classList.remove('open');
+            });
+
+            if (!isActive) {
+                el.classList.add('active');
+                content.classList.add('open');
+            }
+        }
+
+        fetchAndProcessData();
+    </script>
+</body>
+</html>
