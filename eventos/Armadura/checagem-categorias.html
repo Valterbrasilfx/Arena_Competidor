@@ -203,17 +203,20 @@
             return fUpper;
         }
 
-        function normalizarCategoria(categoria) {
+        function normalizarCategoria(categoria, sexo) {
             if (!categoria) return '';
+
+            // Não altera nenhuma categoria feminina ou de outros grupos.
+            const sexoUpper = (sexo || '').trim().toUpperCase();
+            const masculino = sexoUpper === 'M' || sexoUpper === 'MASCULINO';
+            if (!masculino) return categoria.trim();
+
+            // Altera somente as categorias masculinas Master.
             const cUpper = categoria.trim().toUpperCase();
-            
-            if (cUpper === 'MASTER 1') {
-                return 'MASTER 1';
-            }
-            if (cUpper.startsWith('MASTER')) {
-                return 'MASTER 2-7';
-            }
-            return cUpper;
+            if (cUpper === 'MASTER 1') return 'MASTER 1';
+            if (cUpper === 'MASTER 2') return 'MASTER 2';
+            if (/^MASTER\s*[3-7]$/.test(cUpper)) return 'MASTER 3 A 7';
+            return categoria.trim();
         }
 
         async function carregarDados() {
@@ -241,7 +244,7 @@
                     obj._PAGAMENTO = statusColunaR || 'PENDENTE';
                     
                     if (obj['SUA CATEGORIA']) {
-                        obj['SUA CATEGORIA'] = normalizarCategoria(obj['SUA CATEGORIA']);
+                        obj['SUA CATEGORIA'] = normalizarCategoria(obj['SUA CATEGORIA'], obj['SEXO']);
                     }
                     if (obj['SUA FAIXA']) {
                         obj['SUA FAIXA'] = normalizarFaixa(obj['SUA FAIXA'], obj['SUA CATEGORIA']);
