@@ -75,6 +75,29 @@
         .atleta-nome { font-weight: 600; color: #111827; font-size: 0.95rem; }
         .atleta-ord { font-size: 0.7rem; color: var(--primary-color); font-weight: 800; margin-bottom: 2px; }
 
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+        .status-confirmado, .status-pago, .status-aprovado {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+        .status-pendente, .status-aguardando {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+        .status-cancelado, .status-recusado {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
         #photoModal {
             display: none; position: fixed; z-index: 2000; top: 0; left: 0;
             width: 100%; height: 100%; background: rgba(0,0,0,0.9);
@@ -126,9 +149,11 @@
     <script>
         const CSV_URL = 'https://script.google.com/macros/s/AKfycbyw0f-U7-pfrXI8mDIMwIXO9BAik2q-KMject1HXZ10i7szB6bgdRUYvOihtMPLAnjR/exec';
         const FOTO_PADRAO = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+        const COLUNA_R_INDEX = 17; // Coluna R (A=0, B=1 ... R=17)
         
         const ORDEM_FAIXAS = { 
-            'PRETA': 1, 'MARROM': 2, 'ROXA': 3, 'AZUL': 4, 'AZUL / ROXA': 4, 'BRANCA': 5, 
+            'PRETA': 1, 'MARROM / PRETA': 1.5, 'MARROM': 2, 'ROXA': 3,
+            'AZUL / ROXA': 3.5, 'AZUL': 4, 'BRANCA': 5, 
             'VERDE / LARANJA': 6, 'VERDE': 6, 'LARANJA': 6, 
             'CINZA / AMARELA': 7, 'AMARELA': 7, 'CINZA': 7 
         };
@@ -152,13 +177,29 @@
             return url;
         }
 
-        function normalizarFaixa(faixa, categoria) {
+        function isFeminino(sexo) {
+            if (!sexo) return false;
+            const s = sexo.trim().toUpperCase();
+            return s.startsWith('F') || s.includes('FEM');
+        }
+
+        function normalizarFaixa(faixa, categoria, sexo) {
             if (!faixa) return 'BRANCA';
             const fUpper = faixa.trim().toUpperCase();
             const cUpper = categoria ? categoria.trim().toUpperCase() : '';
+            const fem = isFeminino(sexo);
 
             if (cUpper.includes('JUVENIL') && (fUpper === 'AZUL' || fUpper === 'ROXA')) {
                 return 'AZUL / ROXA';
+            }
+
+            if (fem) {
+                if (fUpper === 'AZUL' || fUpper === 'ROXA' || fUpper === 'AZUL / ROXA') {
+                    return 'AZUL / ROXA';
+                }
+                if (fUpper === 'MARROM' || fUpper === 'PRETA' || fUpper === 'MARROM / PRETA') {
+                    return 'MARROM / PRETA';
+                }
             }
             
             if (fUpper === 'CINZA' || fUpper === 'AMARELA') {
@@ -170,17 +211,52 @@
             return fUpper;
         }
 
-        function normalizarCategoria(categoria) {
+        function normalizarCategoria(categoria, faixa, sexo) {
             if (!categoria) return '';
             const cUpper = categoria.trim().toUpperCase();
-            
+            const fUpper = faixa ? faixa.trim().toUpperCase() : '';
+            const fem = isFeminino(sexo);
+
+            // Regra Feminino: Adulto e Master juntos nas faixas Branca, Azul, Roxa, Marrom e Preta
+            const faixasAdultoMasterFem = [
+                'BRANCA', 'AZUL', 'ROXA', 'AZUL / ROXA',
+                'MARROM', 'PRETA', 'MARROM / PRETA'
+            ];
+            const isAdultoOuMaster = cUpper === 'ADULTO' || cUpper.startsWith('MASTER');
+            if (fem && isAdultoOuMaster && faixasAdultoMasterFem.includes(fUpper)) {
+                return 'ADULTO / MASTER';
+            }
+
+            // Regra Masculino Master (e demais Master): Master 1, Master 2, e Master 3 ao 7 juntos
             if (cUpper === 'MASTER 1') {
                 return 'MASTER 1';
             }
-            if (cUpper.startsWith('MASTER')) {
-                return 'MASTER 2-7';
+            if (cUpper === 'MASTER 2') {
+                return 'MASTER 2';
             }
+            if (/^MASTER\s*[3-7]/.test(cUpper) || cUpper === 'MASTER 3-7') {
+                return 'MASTER 3-7';
+            }
+            if (cUpper.startsWith('MASTER')) {
+                return 'MASTER 3-7';
+            }
+
             return cUpper;
+        }
+
+        function classeStatus(status) {
+            if (!status) return '';
+            const s = status.trim().toUpperCase();
+            if (s.includes('CONFIRM') || s.includes('PAGO') || s.includes('APROV') || s.includes('VALID')) {
+                return 'status-confirmado';
+            }
+            if (s.includes('PEND') || s.includes('AGUARD') || s.includes('ANALIS')) {
+                return 'status-pendente';
+            }
+            if (s.includes('CANCEL') || s.includes('RECUS') || s.includes('INVALID')) {
+                return 'status-cancelado';
+            }
+            return '';
         }
 
         async function carregarDados() {
@@ -188,7 +264,8 @@
                 const response = await fetch(CSV_URL);
                 const csvText = await response.text();
                 const linhas = csvText.split('\n').filter(l => l.trim() !== '');
-                const cabecalhoOriginal = linhas[0].split(',').map(c => c.trim().replace(/"/g, ''));
+                const cabecalhosBrutos = dynamicSplit(linhas[0]);
+                const cabecalhoOriginal = cabecalhosBrutos.map(c => c.replace(/"/g, '').trim());
 
                 cabecalhoOriginal.forEach((c, i) => {
                     const clean = c.toUpperCase();
@@ -197,18 +274,35 @@
                     if (clean === "FOTO" || clean.includes("FOTO")) colMap.FOTO = c;
                     if (clean.includes("EQUIPE")) colMap.EQUIPE = c;
                     if (clean.includes("PROFESSOR")) colMap.PROFESSOR = c;
+                    if (clean.includes("STATUS")) colMap.STATUS = c;
                 });
+
+                // Garante leitura da coluna R (índice 17) mesmo se o cabeçalho estiver vazio ou diferente
+                const chaveColunaR = cabecalhoOriginal[COLUNA_R_INDEX] || '__COLUNA_R__';
+                if (!colMap.STATUS) {
+                    colMap.STATUS = chaveColunaR;
+                }
 
                 dadosAtletas = linhas.slice(1).map(linha => {
                     const colunas = dynamicSplit(linha);
                     let obj = {};
                     cabecalhoOriginal.forEach((c, i) => { obj[c] = colunas[i]?.replace(/"/g, '').trim() || ''; });
-                    
-                    if (obj['SUA CATEGORIA']) {
-                        obj['SUA CATEGORIA'] = normalizarCategoria(obj['SUA CATEGORIA']);
+
+                    const valorColunaR = colunas[COLUNA_R_INDEX]?.replace(/"/g, '').trim() || '';
+                    obj['__COLUNA_R__'] = valorColunaR;
+                    if (!obj[colMap.STATUS]) {
+                        obj[colMap.STATUS] = valorColunaR;
                     }
-                    if (obj['SUA FAIXA']) {
-                        obj['SUA FAIXA'] = normalizarFaixa(obj['SUA FAIXA'], obj['SUA CATEGORIA']);
+                    
+                    const faixaBruta = obj['SUA FAIXA'] || '';
+                    const catBruta = obj['SUA CATEGORIA'] || '';
+                    const sexoBruto = obj['SEXO'] || '';
+
+                    if (faixaBruta) {
+                        obj['SUA FAIXA'] = normalizarFaixa(faixaBruta, catBruta, sexoBruto);
+                    }
+                    if (catBruta) {
+                        obj['SUA CATEGORIA'] = normalizarCategoria(catBruta, faixaBruta, sexoBruto);
                     }
                     return obj;
                 });
@@ -259,7 +353,6 @@
             const fC = document.getElementById('filtroCategoria').value;
             const fP = document.getElementById('filtroPeso').value;
 
-            // Mostra todos os atletas que correspondem aos filtros selecionados
             const filtradosParaTabela = dadosAtletas.filter(a => {
                 return (fG === 'todos' || a['SEXO'] === fG) &&
                        (fF === 'todos' || a['SUA FAIXA'] === fF) &&
@@ -300,10 +393,12 @@
                         <div class="accordion-header" onclick="toggleAcc(this)">${ch} (${atletas.length})</div>
                         <div class="accordion-content">
                             <table>
-                                <thead><tr><th>Atleta</th><th>Equipe</th><th>Professor</th></tr></thead>
+                                <thead><tr><th>Atleta</th><th>Equipe</th><th>Professor</th><th>Status</th></tr></thead>
                                 <tbody>
                                     ${atletas.map(a => {
                                         const urlFinal = tratarLinkFoto(a[colMap.FOTO]);
+                                        const statusTexto = a[colMap.STATUS] || a['__COLUNA_R__'] || '---';
+                                        const badgeClass = classeStatus(statusTexto);
 
                                         return `
                                         <tr>
@@ -318,6 +413,7 @@
                                             </td>
                                             <td data-label="Equipe">${a[colMap.EQUIPE] || '---'}</td>
                                             <td data-label="Professor">${a[colMap.PROFESSOR] || '---'}</td>
+                                            <td data-label="Status"><span class="status-badge ${badgeClass}">${statusTexto}</span></td>
                                         </tr>
                                     `}).join('')}
                                 </tbody>
