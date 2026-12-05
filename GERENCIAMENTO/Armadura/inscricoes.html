@@ -649,7 +649,7 @@
 
                 <div class="modal-buttons">
                     <button type="button" class="btn-voltar" onclick="fecharModal()">Voltar</button>
-                    <button type="submit" class="btn-modal-confirmar">Confirmar Inscrição</button>
+                    <button type="submit" class="btn-modal-confirmar" disabled>Inscrições Encerradas</button>
                 </div>
             </form>
         </div>
@@ -803,7 +803,7 @@
 
                 const buttonHtml = isConfirmado
                     ? '<button class="btn-confirmar" disabled>Confirmado</button>'
-                    : `<button class="btn-confirmar" onclick="abrirModal(${item.id})">Confirmar Inscrição</button>`;
+                    : '<button class="btn-confirmar" disabled>Inscrições Encerradas</button>';
 
                 const row = tbody.insertRow();
 
