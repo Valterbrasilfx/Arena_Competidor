@@ -75,27 +75,6 @@
         .atleta-nome { font-weight: 600; color: #111827; font-size: 0.95rem; }
         .atleta-ord { font-size: 0.7rem; color: var(--primary-color); font-weight: 800; margin-bottom: 2px; }
 
-        .status-badge {
-            padding: 4px 10px;
-            border-radius: 9999px;
-            font-weight: 600;
-            font-size: 0.75rem;
-            display: inline-block;
-            text-transform: uppercase;
-        }
-        .status-pago {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-        .status-pendente {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
-        .status-outro {
-            background-color: #f3f4f6;
-            color: #374151;
-        }
-
         #photoModal {
             display: none; position: fixed; z-index: 2000; top: 0; left: 0;
             width: 100%; height: 100%; background: rgba(0,0,0,0.9);
@@ -147,7 +126,6 @@
     <script>
         const CSV_URL = 'https://script.google.com/macros/s/AKfycbyw0f-U7-pfrXI8mDIMwIXO9BAik2q-KMject1HXZ10i7szB6bgdRUYvOihtMPLAnjR/exec';
         const FOTO_PADRAO = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
-        const IDX_COLUNA_R = 17; // Coluna R = índice 17 (A=0, B=1 ... R=17)
         
         const ORDEM_FAIXAS = { 
             'PRETA': 1, 'MARROM': 2, 'ROXA': 3, 'AZUL': 4, 'AZUL / ROXA': 4, 'BRANCA': 5, 
@@ -174,17 +152,6 @@
             return url;
         }
 
-        function getStatusClass(status) {
-            const s = (status || '').toUpperCase();
-            if (s.includes('PAGO') || s.includes('CONFIRMADO') || s.includes('OK') || s.includes('ISENTO')) {
-                return 'status-pago';
-            }
-            if (s.includes('PENDENTE') || s.includes('AGUARDANDO') || s.includes('NÃO')) {
-                return 'status-pendente';
-            }
-            return 'status-outro';
-        }
-
         function normalizarFaixa(faixa, categoria) {
             if (!faixa) return 'BRANCA';
             const fUpper = faixa.trim().toUpperCase();
@@ -203,20 +170,17 @@
             return fUpper;
         }
 
-        function normalizarCategoria(categoria, sexo) {
+        function normalizarCategoria(categoria) {
             if (!categoria) return '';
-
-            // Não altera nenhuma categoria feminina ou de outros grupos.
-            const sexoUpper = (sexo || '').trim().toUpperCase();
-            const masculino = sexoUpper === 'M' || sexoUpper === 'MASCULINO';
-            if (!masculino) return categoria.trim();
-
-            // Altera somente as categorias masculinas Master.
             const cUpper = categoria.trim().toUpperCase();
-            if (cUpper === 'MASTER 1') return 'MASTER 1';
-            if (cUpper === 'MASTER 2') return 'MASTER 2';
-            if (/^MASTER\s*[3-7]$/.test(cUpper)) return 'MASTER 3 A 7';
-            return categoria.trim();
+            
+            if (cUpper === 'MASTER 1') {
+                return 'MASTER 1';
+            }
+            if (cUpper.startsWith('MASTER')) {
+                return 'MASTER 2-7';
+            }
+            return cUpper;
         }
 
         async function carregarDados() {
@@ -239,12 +203,9 @@
                     const colunas = dynamicSplit(linha);
                     let obj = {};
                     cabecalhoOriginal.forEach((c, i) => { obj[c] = colunas[i]?.replace(/"/g, '').trim() || ''; });
-
-                    const statusColunaR = colunas[IDX_COLUNA_R]?.replace(/"/g, '').trim();
-                    obj._PAGAMENTO = statusColunaR || 'PENDENTE';
                     
                     if (obj['SUA CATEGORIA']) {
-                        obj['SUA CATEGORIA'] = normalizarCategoria(obj['SUA CATEGORIA'], obj['SEXO']);
+                        obj['SUA CATEGORIA'] = normalizarCategoria(obj['SUA CATEGORIA']);
                     }
                     if (obj['SUA FAIXA']) {
                         obj['SUA FAIXA'] = normalizarFaixa(obj['SUA FAIXA'], obj['SUA CATEGORIA']);
@@ -298,6 +259,7 @@
             const fC = document.getElementById('filtroCategoria').value;
             const fP = document.getElementById('filtroPeso').value;
 
+            // Mostra todos os atletas que correspondem aos filtros selecionados
             const filtradosParaTabela = dadosAtletas.filter(a => {
                 return (fG === 'todos' || a['SEXO'] === fG) &&
                        (fF === 'todos' || a['SUA FAIXA'] === fF) &&
@@ -338,7 +300,7 @@
                         <div class="accordion-header" onclick="toggleAcc(this)">${ch} (${atletas.length})</div>
                         <div class="accordion-content">
                             <table>
-                                <thead><tr><th>Atleta</th><th>Equipe</th><th>Professor</th><th>Pagamento</th></tr></thead>
+                                <thead><tr><th>Atleta</th><th>Equipe</th><th>Professor</th></tr></thead>
                                 <tbody>
                                     ${atletas.map(a => {
                                         const urlFinal = tratarLinkFoto(a[colMap.FOTO]);
@@ -356,11 +318,6 @@
                                             </td>
                                             <td data-label="Equipe">${a[colMap.EQUIPE] || '---'}</td>
                                             <td data-label="Professor">${a[colMap.PROFESSOR] || '---'}</td>
-                                            <td data-label="Pagamento">
-                                                <span class="status-badge ${getStatusClass(a._PAGAMENTO)}">
-                                                    ${a._PAGAMENTO}
-                                                </span>
-                                            </td>
                                         </tr>
                                     `}).join('')}
                                 </tbody>
