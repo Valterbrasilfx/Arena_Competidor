@@ -80,6 +80,9 @@
         .atleta-info-txt { display: flex; flex-direction: column; }
         .atleta-nome { font-weight: 600; color: #111827; font-size: 0.95rem; }
         .atleta-ord { font-size: 0.7rem; color: var(--primary-color); font-weight: 800; margin-bottom: 2px; }
+        .status-inscricao { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: #e5e7eb; color: #374151; white-space: nowrap; }
+        .status-confirmado { background: #dcfce7; color: #166534; }
+        .status-pendente { background: #fef3c7; color: #92400e; }
 
         #photoModal {
             display: none; position: fixed; z-index: 2000; top: 0; left: 0;
@@ -266,6 +269,9 @@
                     if (clean.includes("PROFESSOR")) colMap.PROFESSOR = c;
                 });
 
+                // Coluna R da planilha (18ª coluna, índice 17): status da inscrição.
+                colMap.STATUS = cabecalhoOriginal[17];
+
                 dadosAtletas = linhas.slice(1).map(linha => {
                     const colunas = linha.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
                     let obj = {};
@@ -401,7 +407,7 @@
                             <div class="accordion-header" onclick="toggleAcc(this)">${ch.replace(` (${genero})`, '')} (${atletas.length})</div>
                             <div class="accordion-content">
                                 <table>
-                                    <thead><tr><th>Atleta</th><th>Equipe</th><th>Professor</th></tr></thead>
+                                    <thead><tr><th>Atleta</th><th>Equipe</th><th>Professor</th><th>Status</th></tr></thead>
                                     <tbody>
                                         ${atletas.map(a => {
                                             const urlFinal = tratarLinkFoto(a[colMap.FOTO]);
@@ -419,6 +425,13 @@
                                                 </td>
                                                 <td data-label="Equipe">${a[colMap.EQUIPE] || '---'}</td>
                                                 <td data-label="Professor">${a[colMap.PROFESSOR] || '---'}</td>
+                                                <td data-label="Status">
+                                                    ${(() => {
+                                                        const status = (a[colMap.STATUS] || '---').trim();
+                                                        const classe = status.toUpperCase() === 'CONFIRMADO' ? 'status-confirmado' : (status.toUpperCase() === 'PENDENTE' ? 'status-pendente' : '');
+                                                        return `<span class="status-inscricao ${classe}">${status}</span>`;
+                                                    })()}
+                                                </td>
                                             </tr>
                                             `}).join('')}
                                     </tbody>
