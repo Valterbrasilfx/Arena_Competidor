@@ -1,14 +1,16 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checagem Absoluto | Arena Competidor</title>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
-            --primary-color: #2563eb; 
+            --primary-color: #2563eb;
             --accent-green: #22c55e;
             --accent-yellow: #f59e0b;
             --bg-color: #f3f4f6;
@@ -22,16 +24,29 @@
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
-            margin: 0; padding: 0;
-            display: flex; flex-direction: column; align-items: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             min-height: 100vh;
         }
 
         header {
-            width: 100%; text-align: center; padding: 15px 0;
-            background-color: #000; position: fixed; top: 0; z-index: 1000;
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            background-color: #000;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
         }
-        header img { max-width: 250px; width: 80%; height: auto; }
+
+        header img {
+            max-width: 250px;
+            width: 80%;
+            height: auto;
+        }
 
         .main-content {
             margin-top: 140px;
@@ -43,8 +58,10 @@
         h1 {
             font-family: 'Poppins', sans-serif;
             color: #111827;
-            font-weight: 700; font-size: 2rem;
-            text-align: center; margin-bottom: 30px;
+            font-weight: 700;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
         }
 
         .faixa-group-header {
@@ -61,8 +78,13 @@
             align-items: center;
             gap: 10px;
         }
+
         .faixa-group-header::before {
-            content: ''; width: 4px; height: 18px; background: var(--primary-color); border-radius: 2px;
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: var(--primary-color);
+            border-radius: 2px;
         }
 
         .accordion-item {
@@ -85,8 +107,15 @@
             background: #fff;
         }
 
-        .accordion-header::after { content: '+'; color: var(--primary-color); font-size: 1.2rem; }
-        .accordion-header.active::after { content: '-'; }
+        .accordion-header::after {
+            content: '+';
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .accordion-header.active::after {
+            content: '-';
+        }
 
         .accordion-content {
             max-height: 0;
@@ -100,13 +129,26 @@
             border-top: 1px solid #f3f4f6;
         }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-        th { 
-            text-align: left; padding: 12px; 
-            font-size: 0.7rem; color: var(--text-secondary); 
-            text-transform: uppercase; border-bottom: 2px solid #f3f4f6; 
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
         }
-        td { padding: 12px; border-bottom: 1px solid #f3f4f6; font-size: 0.85rem; }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.85rem;
+        }
 
         .ord-badge {
             background: #e5e7eb;
@@ -127,59 +169,133 @@
             background: #e5e7eb;
             color: #374151;
         }
-        .status-confirmado { background: #dcfce7; color: #166534; }
-        .status-pendente { background: #fef3c7; color: #92400e; }
 
-        .link-voltar {
-            display: block; width: fit-content; margin: 40px auto;
-            padding: 14px 30px; background-color: #111827; color: #fff;
-            text-decoration: none; border-radius: 12px;
-            font-family: 'Poppins', sans-serif; font-weight: 600;
+        .status-confirmado {
+            background: #dcfce7;
+            color: #166534;
         }
 
-        #loading-message { text-align: center; padding: 50px; font-weight: 600; color: var(--primary-color); }
+        .status-pendente {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .link-voltar {
+            display: block;
+            width: fit-content;
+            margin: 40px auto;
+            padding: 14px 30px;
+            background-color: #111827;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        #loading-message {
+            text-align: center;
+            padding: 50px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
 
         @media (max-width: 768px) {
-            thead { display: none; }
-            tr { display: block; padding: 10px 0; border-bottom: 1px solid #eee; }
-            td { display: flex; justify-content: space-between; padding: 5px 0; text-align: right; }
-            td::before { content: attr(data-label); font-weight: 700; color: var(--text-secondary); float: left; margin-right: 10px; }
+            thead {
+                display: none;
+            }
+
+            tr {
+                display: block;
+                padding: 10px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                padding: 5px 0;
+                text-align: right;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                color: var(--text-secondary);
+                float: left;
+                margin-right: 10px;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <header>
-        <a href="../../index.html"><img src="../../img/arena2.png" alt="Arena Competidor Logo"></a>
+        <a href="../../index.html">
+            <img src="../../img/arena2.png" alt="Arena Competidor Logo">
+        </a>
     </header>
 
     <div class="main-content">
+
         <h1>Checagem de Absoluto</h1>
-        <div id="loading-message">Carregando inscritos no Absoluto...</div>
+
+        <div id="loading-message">
+            Carregando inscritos confirmados no Absoluto...
+        </div>
+
         <div id="listaInscritosAbsoluto"></div>
-        <a href="checagem.html" class="link-voltar">Voltar para Opções</a>
+
+        <a href="checagem.html" class="link-voltar">
+            Voltar para Opções
+        </a>
+
     </div>
 
     <script>
         const CSV_URL = 'https://script.google.com/macros/s/AKfycbwW9GG6HNthyHBg_1fekhnxGfl8rfqpm_7N1rUvGGwd5mOxdjD49m4yBusURLdQoVuH/exec';
-        const ORDEM_FAIXAS = { 'PRETA': 1, 'MARROM': 2, 'ROXA': 3, 'AZUL': 4, 'BRANCA': 5 };
+
+        const ORDEM_FAIXAS = {
+            'PRETA': 1,
+            'MARROM': 2,
+            'ROXA': 3,
+            'AZUL': 4,
+            'BRANCA': 5
+        };
 
         function parseCSV(text) {
             const regex = /,(?=(?:(?:[^"]*"){2})*[^"]*$)/;
             const lines = text.split(/\r?\n/);
-            return lines.map(line => line.split(regex).map(field => field.replace(/^"|"$/g, '').trim()));
+
+            return lines.map(line =>
+                line.split(regex).map(field =>
+                    field.replace(/^"|"$/g, '').trim()
+                )
+            );
         }
 
         async function fetchAndProcessData() {
             try {
                 const response = await fetch(CSV_URL);
+
+                if (!response.ok) {
+                    throw new Error('Erro ao acessar a planilha.');
+                }
+
                 const csvText = await response.text();
                 const rows = parseCSV(csvText);
-                
-                if (rows.length < 2) return;
 
-                const headers = rows[0].map(h => h.toUpperCase().trim());
-                
+                if (rows.length < 2) {
+                    document.getElementById('loading-message').textContent =
+                        'Nenhum dado encontrado.';
+                    return;
+                }
+
+                const headers = rows[0].map(h =>
+                    h.toUpperCase().trim()
+                );
+
                 const idx = {
                     ord: headers.indexOf('ORD'),
                     nome: headers.indexOf('NOME COMPLETO'),
@@ -191,7 +307,9 @@
                     status: 17 // Coluna R da planilha
                 };
 
-                // Filtra apenas por ter marcado "SIM" no Absoluto, sem checar o Status
+                // Filtra somente atletas com ABSOLUTO = SIM
+                // E STATUS = CONFIRMADO na coluna R.
+
                 const data = rows.slice(1).map(row => ({
                     ord: row[idx.ord] || '-',
                     nome: row[idx.nome] || '',
@@ -201,79 +319,133 @@
                     sexo: (row[idx.sexo] || '').toUpperCase(),
                     absoluto: (row[idx.abs] || '').toUpperCase(),
                     status: row[idx.status] || '-'
-                })).filter(atleta => atleta.absoluto === 'SIM');
+                })).filter(atleta =>
+                    atleta.absoluto.trim().toUpperCase() === 'SIM' &&
+                    atleta.status.trim().toUpperCase() === 'CONFIRMADO'
+                );
 
                 renderizar(data);
+
             } catch (error) {
                 console.error(error);
-                document.getElementById('loading-message').textContent = '❌ Erro ao carregar dados.';
+
+                document.getElementById('loading-message').textContent =
+                    '❌ Erro ao carregar dados.';
             }
         }
 
         function renderizar(data) {
+
             const container = document.getElementById('listaInscritosAbsoluto');
+
             container.innerHTML = '';
+
             document.getElementById('loading-message').style.display = 'none';
 
             if (data.length === 0) {
-                container.innerHTML = '<p style="text-align:center;">Nenhum atleta inscrito no Absoluto encontrado.</p>';
+                container.innerHTML =
+                    '<p style="text-align:center;">Nenhum atleta confirmado inscrito no Absoluto encontrado.</p>';
                 return;
             }
 
             const estrutura = {};
+
             data.forEach(atleta => {
+
                 let catName = atleta.categoria;
-                if (catName.toUpperCase().includes('MASTER')) catName = 'MASTER (TODAS AS IDADES)';
-                
+
+                if (catName.toUpperCase().includes('MASTER')) {
+                    catName = 'MASTER (TODAS AS IDADES)';
+                }
+
                 const chave = `ABSOLUTO ${catName.toUpperCase()} (${atleta.sexo})`;
-                
-                if (!estrutura[atleta.faixa]) estrutura[atleta.faixa] = {};
-                if (!estrutura[atleta.faixa][chave]) estrutura[atleta.faixa][chave] = [];
+
+                if (!estrutura[atleta.faixa]) {
+                    estrutura[atleta.faixa] = {};
+                }
+
+                if (!estrutura[atleta.faixa][chave]) {
+                    estrutura[atleta.faixa][chave] = [];
+                }
+
                 estrutura[atleta.faixa][chave].push(atleta);
+
             });
 
-            Object.keys(estrutura).sort((a, b) => (ORDEM_FAIXAS[a] || 99) - (ORDEM_FAIXAS[b] || 99))
-            .forEach(faixa => {
-                const headerFaixa = document.createElement('div');
-                headerFaixa.className = 'faixa-group-header';
-                headerFaixa.textContent = `Faixa ${faixa}`;
-                container.appendChild(headerFaixa);
+            Object.keys(estrutura)
+                .sort((a, b) =>
+                    (ORDEM_FAIXAS[a] || 99) - (ORDEM_FAIXAS[b] || 99)
+                )
+                .forEach(faixa => {
 
-                const chaves = estrutura[faixa];
-                Object.keys(chaves).sort().forEach(chaveNome => {
-                    const atletas = chaves[chaveNome];
-                    const item = document.createElement('div');
-                    item.className = 'accordion-item';
-                    item.innerHTML = `
-                        <div class="accordion-header" onclick="toggleAcc(this)">
-                            ${chaveNome} (${atletas.length})
-                        </div>
-                        <div class="accordion-content">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>ORD</th>
-                                        <th>Atleta</th>
-                                        <th>Equipe</th>
-                                        <th>Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${atletas.map(a => `
-                                        <tr>
-                                            <td data-label="ORD"><span class="ord-badge">${a.ord}</span></td>
-                                            <td data-label="Atleta">${a.nome}</td>
-                                            <td data-label="Equipe">${a.equipe}</td>
-                                            <td data-label="Status"><span class="status-badge ${a.status.trim().toUpperCase() === 'CONFIRMADO' ? 'status-confirmado' : a.status.trim().toUpperCase() === 'PENDENTE' ? 'status-pendente' : ''}">${a.status}</span></td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    `;
-                    container.appendChild(item);
+                    const headerFaixa = document.createElement('div');
+
+                    headerFaixa.className = 'faixa-group-header';
+                    headerFaixa.textContent = `Faixa ${faixa}`;
+
+                    container.appendChild(headerFaixa);
+
+                    const chaves = estrutura[faixa];
+
+                    Object.keys(chaves)
+                        .sort()
+                        .forEach(chaveNome => {
+
+                            const atletas = chaves[chaveNome];
+
+                            const item = document.createElement('div');
+
+                            item.className = 'accordion-item';
+
+                            item.innerHTML = `
+                                <div class="accordion-header" onclick="toggleAcc(this)">
+                                    ${chaveNome} (${atletas.length})
+                                </div>
+
+                                <div class="accordion-content">
+
+                                    <table>
+
+                                        <thead>
+                                            <tr>
+                                                <th>ORD</th>
+                                                <th>Atleta</th>
+                                                <th>Equipe</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            ${atletas.map(a => `
+                                                <tr>
+                                                    <td data-label="ORD">
+                                                        <span class="ord-badge">${a.ord}</span>
+                                                    </td>
+
+                                                    <td data-label="Atleta">${a.nome}</td>
+
+                                                    <td data-label="Equipe">${a.equipe}</td>
+
+                                                    <td data-label="Status">
+                                                        <span class="status-badge status-confirmado">
+                                                            ${a.status}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+
+                                    </table>
+
+                                </div>
+                            `;
+
+                            container.appendChild(item);
+
+                        });
+
                 });
-            });
+
         }
 
         function toggleAcc(el) {
@@ -282,6 +454,8 @@
         }
 
         fetchAndProcessData();
+
     </script>
+
 </body>
 </html>
