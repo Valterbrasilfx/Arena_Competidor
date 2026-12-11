@@ -1,219 +1,733 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
   <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1426">
   <title>Ranking de Equipes</title>
-  <style>
-    body { 
-        font-family: 'Inter', sans-serif; 
-        padding: 20px; 
-        background-color: #f4f4f9; 
-        color: #333; 
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        min-height: 100vh;
-    }
-    h1 { 
-        color: #1e40af; 
-        border-bottom: 2px solid #3b82f6; 
-        padding-bottom: 10px; 
-        margin-bottom: 20px; 
-        text-align: center;
-    }
-    p { 
-        text-align: center; 
-        margin-bottom: 30px; 
-        color: #555; 
-    }
-    table { 
-        width: 100%; /* Ajuste para ser responsivo */
-        max-width: 800px;
-        margin: 0 auto; 
-        border-collapse: separate; 
-        border-spacing: 0; 
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
-        border-radius: 8px; 
-        overflow: hidden; 
-        background-color: white; 
-    }
-    th, td { 
-        border: 1px solid #e5e7eb; 
-        padding: 16px; 
-        text-align: left; 
-    }
-    th { 
-        background-color: #3b82f6; 
-        color: white; 
-        font-weight: 600; 
-        border-bottom: 3px solid #1e40af; 
-    }
-    tr:nth-child(even) { background-color: #f9fafb; }
-    .posicao { 
-        text-align: center; 
-        width: 10%; 
-        font-weight: bold; 
-        font-size: 1.2em; 
-        border-right: none;
-    }
-    .equipe { 
-        font-weight: 500; 
-        font-size: 1.1em; 
-        border-left: none;
-    }
-    .pontos { 
-        text-align: right; 
-        width: 15%; 
-        font-weight: bold; 
-        font-size: 1.2em; 
-        color: #1e40af; 
-    }
-    /* Estilos para o TOP 3 */
-    .medalha-ouro { background-color: #fcd34d; color: #333; }
-    .medalha-prata { background-color: #d1d5db; color: #333; }
-    .medalha-bronze { background-color: #f87171; color: white; }
 
-    /* Responsividade */
-    @media (max-width: 600px) {
-        table {
-            width: 95%;
-            font-size: 0.9em;
-        }
-        th, td {
-            padding: 10px;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0b1426;
+      --panel: #111e34;
+      --panel-light: #172740;
+      --blue: #2563eb;
+      --blue-light: #60a5fa;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.13);
+    }
+
+    html {
+      width: 100%;
+      min-height: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(37, 99, 235, .24), transparent 55%),
+        linear-gradient(145deg, #080f1e, #0d192d 55%, #101d33);
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 950px;
+      margin: auto;
+    }
+
+    /* CABEÇALHO */
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37, 99, 235, .14);
+      border: 1px solid rgba(96, 165, 250, .25);
+      color: #93c5fd;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      font-size: clamp(25px, 5vw, 42px);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .header h1 span {
+      color: #60a5fa;
+    }
+
+    .header p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* PAINEL */
+
+    .ranking-panel {
+      width: 100%;
+      background: rgba(17, 30, 52, .94);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .28);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, .015);
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .4px;
+    }
+
+    .panel-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #86efac;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(34, 197, 94, .7);
+    }
+
+    /* TABELA */
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    thead {
+      background: rgba(37, 99, 235, .12);
+    }
+
+    th {
+      padding: 17px 20px;
+      color: #93c5fd;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th:first-child {
+      width: 105px;
+      text-align: center;
+    }
+
+    th:last-child {
+      width: 155px;
+      text-align: right;
+    }
+
+    td {
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      transition: background .2s ease;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: rgba(96, 165, 250, .045);
+    }
+
+    /* POSIÇÃO */
+
+    .posicao {
+      text-align: center;
+      width: 105px;
+    }
+
+    .position-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #1e304b;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    /* EQUIPES */
+
+    .equipe {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      overflow-wrap: anywhere;
+      line-height: 1.45;
+    }
+
+    /* PONTOS */
+
+    .pontos {
+      text-align: right;
+      font-size: 19px;
+      font-weight: 900;
+      color: #60a5fa;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .points-label {
+      display: block;
+      color: #64748b;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-top: 3px;
+    }
+
+    /* TOP 3 */
+
+    .medalha-ouro .position-number {
+      background: linear-gradient(145deg, #fde68a, #d97706);
+      color: #422006;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, .18);
+    }
+
+    .medalha-prata .position-number {
+      background: linear-gradient(145deg, #f1f5f9, #94a3b8);
+      color: #1e293b;
+    }
+
+    .medalha-bronze .position-number {
+      background: linear-gradient(145deg, #fdba74, #b45309);
+      color: #451a03;
+    }
+
+    tr.medalha-ouro td {
+      background: rgba(245, 158, 11, .065);
+    }
+
+    tr.medalha-prata td {
+      background: rgba(203, 213, 225, .045);
+    }
+
+    tr.medalha-bronze td {
+      background: rgba(180, 83, 9, .055);
+    }
+
+    tr.medalha-ouro .equipe {
+      color: #fde68a;
+    }
+
+    tr.medalha-prata .equipe {
+      color: #e2e8f0;
+    }
+
+    tr.medalha-bronze .equipe {
+      color: #fdba74;
+    }
+
+    /* ESTADOS */
+
+    .mensagem {
+      padding: 35px 15px !important;
+      text-align: center !important;
+      color: var(--muted) !important;
+      font-size: 13px !important;
+      line-height: 1.6;
+    }
+
+    .erro {
+      color: #fca5a5 !important;
+    }
+
+    /* RODAPÉ */
+
+    .footer {
+      text-align: center;
+      margin-top: 22px;
+      color: #64748b;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .footer strong {
+      color: #94a3b8;
+    }
+
+    /* TABLETS */
+
+    @media (max-width: 768px) {
+      body {
+        padding: 30px 16px;
+      }
+
+      .container {
+        max-width: 100%;
+      }
+
+      .ranking-panel {
+        border-radius: 16px;
+      }
+
+      th, td {
+        padding: 15px 14px;
+      }
+
+      th:first-child {
+        width: 80px;
+      }
+
+      th:last-child {
+        width: 130px;
+      }
+
+      .pontos {
+        font-size: 17px;
+      }
+    }
+
+    /* CELULARES */
+
+    @media (max-width: 480px) {
+      body {
+        padding: 24px 10px;
+      }
+
+      .header {
+        margin-bottom: 22px;
+      }
+
+      .header-tag {
+        font-size: 9px;
+        padding: 7px 12px;
+      }
+
+      .header h1 {
+        font-size: clamp(23px, 7vw, 31px);
+        letter-spacing: -1px;
+      }
+
+      .header p {
+        font-size: 11px;
+        padding: 0 8px;
+      }
+
+      .panel-header {
+        padding: 16px 13px;
+      }
+
+      .panel-title {
+        font-size: 12px;
+      }
+
+      .panel-status {
+        font-size: 8px;
+        gap: 5px;
+      }
+
+      th {
+        padding: 13px 9px;
+        font-size: 9px;
+        letter-spacing: .5px;
+      }
+
+      th:first-child {
+        width: 62px;
+      }
+
+      th:last-child {
+        width: 103px;
+      }
+
+      td {
+        padding: 13px 9px;
+      }
+
+      .position-number {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        font-size: 12px;
+      }
+
+      .equipe {
+        font-size: 12px;
+      }
+
+      .pontos {
+        font-size: 16px;
+      }
+
+      .points-label {
+        font-size: 8px;
+      }
+
+      .footer {
+        font-size: 9px;
+        padding: 0 10px;
+      }
+    }
+
+    /* CELULARES MUITO PEQUENOS */
+
+    @media (max-width: 340px) {
+      body {
+        padding: 18px 7px;
+      }
+
+      th {
+        padding: 11px 6px;
+        font-size: 8px;
+      }
+
+      th:first-child {
+        width: 52px;
+      }
+
+      th:last-child {
+        width: 88px;
+      }
+
+      td {
+        padding: 11px 6px;
+      }
+
+      .position-number {
+        width: 29px;
+        height: 29px;
+        font-size: 11px;
+      }
+
+      .equipe {
+        font-size: 11px;
+      }
+
+      .pontos {
+        font-size: 14px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <h1>Ranking de Pontuação das Equipes</h1>
-  <p>atualizados de 15 em 15 min (desde que seja editado).</p>
-  
-  <table id="tabela-ranking">
-    <thead>
-      <tr>
-        <th class="posicao">Posição</th>
-        <th>Equipe</th>
-        <th class="pontos">Total de Pontos</th>
-      </tr>
-    </thead>
-    <tbody>
-      <!-- O ranking será inserido aqui pelo JavaScript -->
-    </tbody>
-  </table>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="header-tag">
+        🏆 RANKING OFICIAL
+      </div>
+
+      <h1>Ranking de <span>Equipes</span></h1>
+
+      <p>
+        Classificação geral por pontuação acumulada
+      </p>
+    </header>
+
+    <section class="ranking-panel">
+
+      <div class="panel-header">
+        <div class="panel-title">
+          CLASSIFICAÇÃO GERAL
+        </div>
+
+        <div class="panel-status">
+          <span class="status-dot"></span>
+          <span>Ranking atualizado</span>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="tabela-ranking">
+
+          <thead>
+            <tr>
+              <th class="posicao">Posição</th>
+              <th>Equipe</th>
+              <th class="pontos">Pontos</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td colspan="3" class="mensagem">
+                Calculando ranking...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      <strong>RANKING DE EQUIPES</strong><br>
+      Classificação baseada na pontuação acumulada dos atletas.
+    </footer>
+
+  </main>
 
 <script>
-    // ✅ URL para LEITURA (CSV Público fornecido)
-    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUK0yMyKjPNA9wANFN9hOYmzRwVroixKjGXbZO8GqfkJ3FR-1osTV4yKoQA-sjtGjaLnkV0VRc73Oz/pub?output=csv'; 
+  const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTUK0yMyKjPNA9wANFN9hOYmzRwVroixKjGXbZO8GqfkJ3FR-1osTV4yKoQA-sjtGjaLnkV0VRc73Oz/pub?output=csv';
 
-    const tabelaCorpo = document.querySelector('#tabela-ranking tbody');
-    
-    // As colunas de pontuação são: D (Medalha 1 - 9pts), E (Medalha 2 - 3pts), F (Medalha 3 - 1pt)
-    // No índice da array de valores CSV: 3, 4, 5.
-    const COLUNA_EQUIPE_INDEX = 2; // Coluna C no CSV
-    const COLUNA_PONTOS_M1_INDEX = 3; // Coluna D no CSV
-    const COLUNA_PONTOS_M2_INDEX = 4; // Coluna E no CSV
-    const COLUNA_PONTOS_M3_INDEX = 5; // Coluna F no CSV
+  const tabelaCorpo = document.querySelector('#tabela-ranking tbody');
 
-    /**
-     * Analisa o CSV, calcula a pontuação total por equipe e ordena o ranking.
-     * @param {string} csvText - O conteúdo do arquivo CSV.
-     * @returns {Array<object>} - O ranking ordenado.
-     */
-    function parseCSVAndCalculateRanking(csvText) {
-        const lines = csvText.split('\n');
-        if (lines.length < 2) return [];
+  const COLUNA_EQUIPE_INDEX = 2;
+  const COLUNA_PONTOS_M1_INDEX = 3;
+  const COLUNA_PONTOS_M2_INDEX = 4;
+  const COLUNA_PONTOS_M3_INDEX = 5;
 
-        const rankingMap = {};
+  // Leitura correta de CSV, inclusive campos entre aspas.
+  function parseCSV(csv) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let insideQuotes = false;
 
-        for (let i = 1; i < lines.length; i++) {
-            const line = lines[i].trim();
-            if (!line) continue;
+    for (let i = 0; i < csv.length; i++) {
+      const char = csv[i];
+      const next = csv[i + 1];
 
-            // Regex simples para dividir por vírgula, tratando strings entre aspas
-            const values = line.match(/(?:[^,"]+|"[^"]*")+/g); 
-            if (!values || values.length < COLUNA_PONTOS_M3_INDEX + 1) continue; 
-            
-            const teamName = values[COLUNA_EQUIPE_INDEX].trim().replace(/"/g, '');
-            
-            // Leitura e parse dos pontos (com fallback para 0)
-            const pointsM1 = parseInt(values[COLUNA_PONTOS_M1_INDEX].trim().replace(/"/g, '') || 0); 
-            const pointsM2 = parseInt(values[COLUNA_PONTOS_M2_INDEX].trim().replace(/"/g, '') || 0); 
-            const pointsM3 = parseInt(values[COLUNA_PONTOS_M3_INDEX].trim().replace(/"/g, '') || 0); 
-            
-            const totalAthletePoints = pointsM1 + pointsM2 + pointsM3;
+      if (char === '"') {
+        if (insideQuotes && next === '"') {
+          field += '"';
+          i++;
+        } else {
+          insideQuotes = !insideQuotes;
+        }
+      } else if (char === ',' && !insideQuotes) {
+        row.push(field);
+        field = '';
+      } else if ((char === '\n' || char === '\r') && !insideQuotes) {
+        if (char === '\r' && next === '\n') i++;
 
-            // Acumula a pontuação total da equipe
-            rankingMap[teamName] = (rankingMap[teamName] || 0) + totalAthletePoints;
+        row.push(field);
+
+        if (row.some(value => value.trim() !== '')) {
+          rows.push(row);
         }
 
-        // Converte o mapa para um array de objetos para ordenação
-        let rankingArray = Object.keys(rankingMap).map(equipe => ({
-            equipe: equipe,
-            total: rankingMap[equipe]
-        }));
-
-        // Ordena por pontuação total (Decrescente)
-        rankingArray.sort((a, b) => b.total - a.total);
-
-        return rankingArray;
+        row = [];
+        field = '';
+      } else {
+        field += char;
+      }
     }
 
-    /**
-     * Cria e exibe a tabela de ranking no HTML.
-     * @param {Array<object>} ranking - O array de ranking ordenado.
-     */
-    function exibirRanking(ranking) {
-        tabelaCorpo.innerHTML = ''; 
-        if (!ranking || ranking.length === 0) {
-            tabelaCorpo.innerHTML = '<tr><td colspan="3" style="text-align:center;">Nenhuma equipe encontrada. Verifique o link CSV.</td></tr>';
-            return;
-        }
-        
-        ranking.forEach((item, index) => {
-            const tr = document.createElement('tr');
-            const posicao = index + 1;
-            
-            let medalhaClass = '';
-            if (posicao === 1) medalhaClass = 'medalha-ouro';
-            else if (posicao === 2) medalhaClass = 'medalha-prata';
-            else if (posicao === 3) medalhaClass = 'medalha-bronze';
+    row.push(field);
 
-            tr.innerHTML = `
-                <td class="posicao ${medalhaClass}">${posicao}º</td>
-                <td class="equipe">${item.equipe}</td>
-                <td class="pontos">${item.total}</td>
-            `;
-            tabelaCorpo.appendChild(tr);
-        });
+    if (row.some(value => value.trim() !== '')) {
+      rows.push(row);
     }
 
+    return rows;
+  }
 
-    /**
-     * Função principal para carregar dados do CSV.
-     */
-    async function carregarDados() {
-        tabelaCorpo.innerHTML = '<tr><td colspan="3" style="text-align:center;">Calculando ranking...</td></tr>';
-        
-        try {
-            const response = await fetch(CSV_URL);
-            if (!response.ok) {
-                throw new Error(`Erro HTTP! Status: ${response.status}. Verifique se a planilha está publicada em formato CSV.`);
-            }
-            const csvText = await response.text();
-            
-            const rankingFinal = parseCSVAndCalculateRanking(csvText);
-            
-            exibirRanking(rankingFinal);
-            
-        } catch (error) {
-            tabelaCorpo.innerHTML = `<tr><td colspan="3" style="color:red; text-align:center;">Falha ao carregar dados: ${error.message}</td></tr>`;
-            console.error("Erro ao carregar CSV para ranking:", error);
-        }
+  function parseCSVAndCalculateRanking(csvText) {
+    const lines = parseCSV(csvText);
+
+    if (lines.length < 2) return [];
+
+    const rankingMap = new Map();
+
+    for (let i = 1; i < lines.length; i++) {
+      const values = lines[i];
+
+      if (values.length <= COLUNA_PONTOS_M3_INDEX) continue;
+
+      const teamName = (values[COLUNA_EQUIPE_INDEX] || '').trim();
+
+      if (!teamName) continue;
+
+      const pointsM1 = parseInt(values[COLUNA_PONTOS_M1_INDEX], 10) || 0;
+      const pointsM2 = parseInt(values[COLUNA_PONTOS_M2_INDEX], 10) || 0;
+      const pointsM3 = parseInt(values[COLUNA_PONTOS_M3_INDEX], 10) || 0;
+
+      const total = pointsM1 + pointsM2 + pointsM3;
+
+      rankingMap.set(
+        teamName,
+        (rankingMap.get(teamName) || 0) + total
+      );
     }
 
-    window.onload = carregarDados;
+    return Array.from(rankingMap, ([equipe, total]) => ({
+      equipe,
+      total
+    })).sort((a, b) => b.total - a.total);
+  }
+
+  function exibirRanking(ranking) {
+    tabelaCorpo.innerHTML = '';
+
+    if (!ranking || ranking.length === 0) {
+      tabelaCorpo.innerHTML = `
+        <tr>
+          <td colspan="3" class="mensagem">
+            Nenhuma equipe encontrada.
+            Verifique a planilha.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    ranking.forEach((item, index) => {
+      const tr = document.createElement('tr');
+      const posicao = index + 1;
+
+      let medalhaClass = '';
+
+      if (posicao === 1) medalhaClass = 'medalha-ouro';
+      else if (posicao === 2) medalhaClass = 'medalha-prata';
+      else if (posicao === 3) medalhaClass = 'medalha-bronze';
+
+      if (medalhaClass) {
+        tr.classList.add(medalhaClass);
+      }
+
+      const tdPosicao = document.createElement('td');
+      tdPosicao.className = 'posicao';
+
+      const positionNumber = document.createElement('span');
+      positionNumber.className = 'position-number';
+      positionNumber.textContent = posicao + 'º';
+
+      tdPosicao.appendChild(positionNumber);
+
+      const tdEquipe = document.createElement('td');
+      tdEquipe.className = 'equipe';
+      tdEquipe.textContent = item.equipe;
+
+      const tdPontos = document.createElement('td');
+      tdPontos.className = 'pontos';
+
+      const total = document.createElement('span');
+      total.textContent = item.total.toLocaleString('pt-BR');
+
+      const label = document.createElement('span');
+      label.className = 'points-label';
+      label.textContent = 'Pontos';
+
+      tdPontos.appendChild(total);
+      tdPontos.appendChild(label);
+
+      tr.appendChild(tdPosicao);
+      tr.appendChild(tdEquipe);
+      tr.appendChild(tdPontos);
+
+      tabelaCorpo.appendChild(tr);
+    });
+  }
+
+  async function carregarDados() {
+    tabelaCorpo.innerHTML = `
+      <tr>
+        <td colspan="3" class="mensagem">
+          Calculando classificação...
+        </td>
+      </tr>
+    `;
+
+    try {
+      const response = await fetch(CSV_URL);
+
+      if (!response.ok) {
+        throw new Error('Erro HTTP: ' + response.status);
+      }
+
+      const csvText = await response.text();
+
+      const rankingFinal = parseCSVAndCalculateRanking(csvText);
+
+      exibirRanking(rankingFinal);
+
+    } catch (error) {
+      tabelaCorpo.innerHTML = `
+        <tr>
+          <td colspan="3" class="mensagem erro">
+            Falha ao carregar ranking.<br>
+            Verifique a publicação da planilha.
+          </td>
+        </tr>
+      `;
+
+      console.error('Erro ao carregar CSV:', error);
+    }
+  }
+
+  window.onload = carregarDados;
 
 </script>
+
 </body>
 </html>
