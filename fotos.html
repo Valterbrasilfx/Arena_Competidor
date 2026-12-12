@@ -1,667 +1,703 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fotos | Arena Competidor</title>
+    <meta name="theme-color" content="#101010">
+    <meta name="description" content="Galeria oficial de fotos dos eventos de Jiu-Jitsu do Arena Competidor.">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <title>Fotos dos Eventos | Arena Competidor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <style>
-        /* Estilo do Botão Flutuante (Formato Pílula com Texto Fixo) - Mantido */
-.whatsapp-fixed-text-button {
-    position: fixed;
-    bottom: 25px; 
-    right: 25px; 
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 20px;
-    border-radius: 50px;
-    background-color: #25D366;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.whatsapp-fixed-text-button:hover {
-    transform: scale(1.05);
-    background-color: #128C7E;
-}
-
-.whatsapp-icon-only {
-    width: 24px;
-    height: 24px;
-    color: white;
-    margin-right: 10px;
-    animation: pulse 1.5s infinite;
-}
-
-.whatsapp-text-visible {
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    font-family: Arial, sans-serif;
-    white-space: nowrap;
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-    100% { transform: scale(1); }
-}
-
-@media (max-width: 768px) {
-    .whatsapp-fixed-text-button {
-        width: 55px;
-        height: 55px;
-        padding: 0; 
-        border-radius: 50%;
-        bottom: 15px;
-        right: 15px;
-    }
-
-    .whatsapp-text-visible {
-        display: none;
-    }
-
-    .whatsapp-icon-only {
-        margin-right: 0;
-        width: 30px;
-        height: 30px;
-    }
-}
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
-
         :root {
-            --cor-primaria: #007bff;
-            --cor-secundaria: #343a40;
-            --cor-destaque: #28a745;
-            --cor-fundo: #f8f9fa;
-            --cor-texto: #495057;
-            --cor-borda: #dee2e6;
-            --cor-footer-bg: #212529;
-            --cor-footer-text: #adb5bd;
-            --cor-nav-bg: #343a40;
-            --cor-nav-link: #ffffff;
-            --cor-nav-link-hover: var(--cor-primaria);
+            --primary: #e02020;
+            --primary-dark: #b91414;
+            --dark: #101010;
+            --dark-card: #1b1b1b;
+            --dark-soft: #242424;
+            --text: #ffffff;
+            --muted: #a5a5a5;
+            --border: #303030;
+            --green: #25D366;
+        }
 
-            /* Alturas do Header e Nav para cálculo. Ajuste se necessário! */
-            --header-padding-height: 40px; 
-            --nav-bar-height: 40px; /* Altura dos botões */
-
-            --header-height-fixed: 100px; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
-            background-color: var(--cor-fundo);
-            color: var(--cor-texto);
-            margin: 0;
-            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: #f4f4f4;
+            color: #292929;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
         }
-        
-        /* HEADER (Logo) - Fixado no topo: 0 */
+
+        /* HEADER */
+
         header {
-            width: 100%;
-            /* REMOVIDO: text-align: center; (substituído por flexbox) */
-            padding: 20px 0;
-            background-color: #000;
-            position: fixed;
+            position: sticky;
             top: 0;
-            left: 0;
             z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            height: 20px; 
-            box-sizing: content-box;
-            
-            /* ADICIONADO: Flexbox para centralização */
+            width: 100%;
+            height: 85px;
+            background: #080808;
             display: flex;
-            justify-content: center; /* Centraliza horizontalmente */
-            align-items: center; /* Centraliza verticalmente */
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.2);
         }
 
         header img {
-            max-width: 200px; 
-            max-height: 60px;
+            max-width: 190px;
+            max-height: 65px;
+            object-fit: contain;
         }
 
-        /* BARRA DE NAVEGAÇÃO PRINCIPAL (Botões) - FIXA E COLADA */
-        .main-nav-bar {
-            width: 100%;
-            background-color: var(--cor-nav-bg);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-            position: fixed;
-            /* No desktop (100px de altura total do header), o nav deve começar em 100px */
-            top: 60px; /* AJUSTADO: 20px padding top + 60px img + 20px padding bottom = 100px */
-            left: 0;
-            z-index: 999;
-            box-sizing: border-box;
-            height: var(--nav-bar-height);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+        /* CONTEÚDO */
 
-        .main-nav-bar ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
-        }
-
-        .main-nav-bar li {
-            margin: 0 15px;
-        }
-
-        .main-nav-bar a {
-            display: block;
-            padding: 10px 15px;
-            text-decoration: none;
-            color: var(--cor-nav-link);
-            font-weight: 700;
-            font-size: 1rem;
-            transition: color 0.2s ease;
-        }
-
-        .main-nav-bar a:hover {
-            color: var(--cor-nav-link-hover);
-        }
-        
-        /* Adicionado: Estilos para o botão Hamburguer */
-        .menu-toggle {
-            display: none; 
-            background: transparent;
-            border: 0;
-            cursor: pointer;
-            padding: 10px;
-            position: absolute; 
-            top: 0;
-            right: 15px;
-            height: var(--nav-bar-height); 
-            z-index: 1001; 
-        }
-
-        .menu-toggle .icon-bar {
-            display: block;
-            width: 25px;
-            height: 3px;
-            margin: 5px 0;
-            background-color: var(--cor-nav-link); 
-            transition: all 0.3s;
-        }
-
-        .menu-toggle.active .icon-bar:nth-child(2) {
-            opacity: 0;
-        }
-
-        .menu-toggle.active .icon-bar:nth-child(1) {
-            transform: translateY(8px) rotate(45deg);
-        }
-
-        .menu-toggle.active .icon-bar:nth-child(3) {
-            transform: translateY(-8px) rotate(-45deg);
-        }
-
-
-        /* MAIN CONTENT - Ajuste para o espaçamento total dos elementos fixos */
         .main-content {
-            /* CÁLCULO CRÍTICO: 100px (Header) + 40px (Nav Bar) = 140px */
-            margin-top: calc(100px + var(--nav-bar-height)); /* Total de 140px */
-            width: 90%;
-            max-width: 1200px;
+            width: 92%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 55px 0 70px;
+            flex: 1;
+        }
+
+        .page-heading {
             text-align: center;
-            flex-grow: 1;
-            padding-bottom: 20px;
-        }
-        
-        /* Ajuste de responsividade para a navegação e cabeçalho (Mobile) */
-        @media (max-width: 768px) { 
-            
-            /* Mostrar o Botão Hamburguer */
-            .menu-toggle {
-                display: block; 
-            }
-            
-            /* Ajuste de Altura do Header no Mobile (Mantendo a centralização Flexbox) */
-            header {
-                padding: 10px 0; /* Diminui o padding */
-                height: 40px; /* Deixa a altura ser definida pelo conteúdo */
-            }
-            
-            header img {
-                max-height: 60px; /* MANTÉM ALTURA DO LOGO em 60px */
-                max-width: 200px;
-            }
-
-            /* Novo Top do Nav Bar no Mobile */
-            .main-nav-bar {
-                /* CÁLCULO CRÍTICO Mobile: 10px (top padding) + 60px (max-height da img) + 10px (bottom padding) = 80px */
-                top: 60px; /* AJUSTADO: Posição da nav abaixo do header de 60px */
-                height: 40px; 
-                align-items: flex-start;
-            }
-
-            /* ESCONDE A LISTA DE LINKS POR PADRÃO (Efeito de gaveta) */
-            .main-nav-bar ul {
-                width: 100%;
-                flex-direction: column; 
-                align-items: center;
-                position: absolute;
-                top: var(--nav-bar-height); 
-                left: 0;
-                transform: translateY(-100%); 
-                max-height: 0; 
-                opacity: 0;
-                overflow: hidden;
-                background-color: var(--cor-nav-bg);
-                width: 100vw; 
-            }
-            
-            /* MOSTRA A LISTA QUANDO A CLASSE 'active' É ADICIONADA */
-            .main-nav-bar ul.active {
-                transform: translateY(0); 
-                max-height: 500px; 
-                opacity: 1;
-                padding: 10px 0; 
-            }
-
-            .main-nav-bar li {
-                margin: 0; 
-                width: 100%; 
-                text-align: center;
-                border-top: 1px solid #444; 
-            }
-            
-            .main-nav-bar li:first-child {
-                border-top: none;
-            }
-
-            .main-nav-bar a {
-                padding: 15px 10px; 
-                font-size: 1rem;
-            }
-            
-            .main-content {
-                /* CÁLCULO CRÍTICO Mobile: 80px (Header) + 40px (Nav-Bar colapsada) = 120px */
-                margin-top: 120px; /* AJUSTADO: Compensação de espaço */
-            }
+            margin-bottom: 45px;
         }
 
-        /* Estilos dos Eventos (Mantidos) */
-        h1 {
-            color: var(--cor-secundaria);
+        .section-tag {
+            display: inline-block;
+            background: rgba(224,32,32,.1);
+            color: var(--primary);
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .page-heading h1 {
+            font-size: clamp(28px, 5vw, 43px);
+            font-weight: 900;
+            color: #171717;
+            letter-spacing: -1.5px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 span {
+            color: var(--primary);
+        }
+
+        .page-heading p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .events-count {
+            margin-top: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #e5e5e5;
+            border-radius: 30px;
+            padding: 9px 16px;
+            font-size: 12px;
             font-weight: 700;
-            font-size: 2.5rem;
-            margin-bottom: 40px;
+            color: #555;
         }
+
+        .events-count strong {
+            color: var(--primary);
+        }
+
+        /* LISTA DE EVENTOS */
 
         .event-list {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
         }
 
-        .event-container {
-            border-radius: 8px;
+        .event-card {
+            background: var(--dark-card);
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
             position: relative;
-            margin-bottom: 30px;
-            max-width: 250px; 
-            width: 100%;
+            border: 1px solid #292929;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+            display: flex;
+            flex-direction: column;
+            min-height: 190px;
+            text-decoration: none;
+            color: white;
         }
 
-        .event-container:hover {
+        .event-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary);
+            box-shadow: 0 12px 25px rgba(0,0,0,.15);
         }
 
-        .event-banner img {
-            width: 100%;
-            height: auto;
-            display: block;
+        .event-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
         }
 
-        .event-info {
-            padding: 20px;
-            background-color: #fff;
-            text-align: center;
+        .event-card-content {
+            padding: 23px 22px 18px 27px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
-        .event-info h2 {
-            margin: 0 0 10px 0;
-            font-size: 1.0rem; 
-            color: var(--cor-secundaria);
+        .event-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ff5555;
+            text-transform: uppercase;
+            margin-bottom: 15px;
         }
-        
-        .event-detail {
+
+        .event-card h2 {
+            font-size: 17px;
+            line-height: 1.4;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .event-location {
+            font-size: 12px;
+            color: #aaa;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 0.88rem;
-            color: var(--cor-texto);
-            margin-bottom: 5px; 
-        }
-
-        .event-detail .icon {
-            margin-right: 5px;
-            font-size: 1.1rem; 
-            color: var(--cor-primaria);
-        }
-
-        .event-info p {
-            margin: 0;
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: var(--cor-destaque);
-            margin-top: 10px; 
-        }
-
-        /* Rodapé (Mantido) */
-        .footer {
+            gap: 7px;
             margin-top: auto;
-            width: 100%;
-            background-color: var(--cor-footer-bg);
-            color: var(--cor-footer-text);
-            padding: 40px 20px;
-            text-align: left;
+        }
+
+        .event-location svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .event-card-footer {
+            border-top: 1px solid #303030;
+            padding: 13px 22px 13px 27px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            color: #fff;
+        }
+
+        .event-card-footer .action {
+            color: #ff5555;
+        }
+
+        .event-card-footer .arrow {
+            font-size: 18px;
+            transition: transform .2s;
+        }
+
+        .event-card:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* EVENTO FUTURO */
+
+        .event-card.upcoming {
+            background: #202020;
+        }
+
+        .event-card.upcoming::before {
+            background: #d69b24;
+        }
+
+        .event-card.upcoming .event-date {
+            color: #e9b94f;
+        }
+
+        .event-card.upcoming .event-card-footer .action {
+            color: #e9b94f;
+        }
+
+        .event-card.disabled {
+            cursor: default;
+        }
+
+        .event-card.disabled:hover {
+            transform: none;
+            box-shadow: none;
+            border-color: #292929;
+        }
+
+        /* RODAPÉ */
+
+        .footer {
+            background: #101010;
+            color: #aaa;
+            padding: 45px 5% 20px;
+            margin-top: auto;
         }
 
         .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            max-width: 1200px;
-            margin: 0 auto;
+            gap: 35px;
         }
 
         .footer-col {
-            padding: 0 15px;
-            min-width: 200px; 
+            flex: 1;
         }
-        
+
         .footer-logo img {
             max-width: 150px;
-            display: block;
-            margin-bottom: 10px;
+            max-height: 65px;
+            object-fit: contain;
+            margin-bottom: 12px;
         }
-        
+
+        .footer-logo small {
+            display: block;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .footer h3 {
+            color: white;
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
         .footer-social {
             text-align: center;
         }
 
-        .footer-social h3 {
-            color: #fff;
-            margin-bottom: 15px;
-            font-size: 1.2rem;
-        }
-
         .social-link-container {
-            display: flex;
-            flex-direction: column; 
+            display: inline-flex;
             align-items: center;
+            gap: 9px;
             text-decoration: none;
-            color: inherit;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+            transition: color .2s;
         }
-        
+
+        .social-link-container:hover {
+            color: white;
+        }
+
         .social-icon-svg {
-            width: 30px;
-            height: 30px;
-            fill: #fff;
-            margin-bottom: 8px; 
-            transition: fill 0.2s;
-        }
-
-        .social-link {
-            font-size: 1.1rem;
-            font-weight: bold;
-            color: var(--cor-destaque);
-            transition: color 0.2s;
-        }
-
-        .social-link-container:hover .social-icon-svg {
-            fill: var(--cor-destaque);
-        }
-
-        .social-link-container:hover .social-link {
-            color: #fff;
-        }
-
-        .footer-links h3 {
-             color: #fff;
-            margin-bottom: 15px;
-            font-size: 1.2rem;
+            width: 25px;
+            height: 25px;
+            fill: white;
         }
 
         .footer-links ul {
             list-style: none;
-            padding: 0;
-            margin: 0;
         }
 
         .footer-links a {
-            color: var(--cor-footer-text);
-            text-decoration: none;
             display: block;
+            text-decoration: none;
+            color: #aaa;
+            font-size: 13px;
             padding: 5px 0;
-            transition: color 0.2s;
-            font-size: 1rem;
+            transition: color .2s;
         }
 
         .footer-links a:hover {
-            color: var(--cor-primaria);
+            color: var(--primary);
         }
 
         .footer-copyright {
-            width: 100%;
-            text-align: center;
-            border-top: 1px solid #343a40;
+            max-width: 1200px;
+            margin: 35px auto 0;
             padding-top: 20px;
-            margin-top: 30px;
-            font-size: 0.9rem;
+            border-top: 1px solid #303030;
+            text-align: center;
+            font-size: 11px;
+            color: #777;
         }
 
-        @media (max-width: 768px) {
+        /* WHATSAPP */
+
+        .whatsapp-fixed-text-button {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 13px 19px;
+            border-radius: 50px;
+            background: var(--green);
+            box-shadow: 0 4px 15px rgba(0,0,0,.25);
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .whatsapp-fixed-text-button:hover {
+            transform: translateY(-3px);
+            background: #128C7E;
+        }
+
+        .whatsapp-icon-only {
+            width: 24px;
+            height: 24px;
+            fill: white;
+            margin-right: 9px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .whatsapp-text-visible {
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 950px) {
+            .event-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                height: 72px;
+            }
+
+            header img {
+                max-height: 53px;
+            }
+
+            .main-content {
+                width: 90%;
+                padding: 38px 0 50px;
+            }
+
+            .page-heading {
+                margin-bottom: 30px;
+            }
+
+            .page-heading h1 {
+                font-size: 29px;
+            }
+
+            .page-heading p {
+                font-size: 12px;
+            }
+
+            .event-list {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .event-card {
+                min-height: 175px;
+            }
+
+            .event-card-content {
+                padding: 19px 18px 15px 23px;
+            }
+
+            .event-card h2 {
+                font-size: 16px;
+            }
+
+            .event-card-footer {
+                padding: 12px 18px 12px 23px;
+            }
+
+            .footer {
+                padding: 35px 20px 20px;
+            }
+
             .footer-content {
                 flex-direction: column;
                 align-items: center;
+                text-align: center;
+                gap: 30px;
             }
 
             .footer-col {
                 width: 100%;
-                text-align: center;
-                margin-bottom: 30px;
-                padding: 0;
-            }
-            
-            .footer-logo img {
-                margin: 0 auto 10px auto;
-            }
-            
-            .social-link-container {
-                flex-direction: row;
-                justify-content: center;
-            }
-            
-            .social-icon-svg {
-                margin-right: 8px;
-                margin-bottom: 0;
             }
 
-            .footer-links ul {
-                display: block; 
+            .footer-logo img {
+                margin: 0 auto 12px;
             }
-            
-            .footer-links a {
-                padding: 2px 0;
+
+            .footer-social {
+                text-align: center;
+            }
+
+            .whatsapp-fixed-text-button {
+                width: 55px;
+                height: 55px;
+                padding: 0;
+                border-radius: 50%;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .whatsapp-icon-only {
+                width: 29px;
+                height: 29px;
+                margin: 0;
+            }
+
+            .whatsapp-text-visible {
+                display: none;
             }
         }
     </style>
 </head>
+
 <body>
 
-    <header>
-        <img src="img/arena2.png" alt="Arena Competidor Logo">
-    </header>
+<header>
+    <img src="img/arena2.png" alt="Arena Competidor">
+</header>
 
-    <div class="main-content">
-        <h1>FOTOS DOS EVENTOS</h1>
-        <div class="event-list"> 
-            <div class="event-container">
-                <a href="https://banlek.com/album/20a570" class="event-banner">
-                    <img src="img/BANNEROPENCAICONOGI.jpg" alt="Banner do Open Caico">
-                </a>
-                <div class="event-info">
-                    <h2>FOTOS OPEN CAICÓ</h2>
-                    <div class="event-detail">
-                        <span><b>Data: </b>17/05/2026</span>
-                    </div>
-                    <div class="event-detail">
-                        <span><b>Local: </b>CAICÓ/RN</span>
-                    </div>
-                    <p class="mt-4 text-base font-bold text-amber-600">CLIQUE NO CARTAZ</p>
-                </div>
-            </div>
-            
-            <div class="event-container">
-                <a href="https://isaacssilva.com.br/album/1afcaa-copa-patos-de-jiu-jitsu-2026" class="event-banner">
-                    <img src="img/CopaPatos.jpeg" alt="Banner do copa patos">
-                </a>
-                <div class="event-info">
-                    <h2>FOTOS COPA PATOS</h2>
-                    <div class="event-detail">
-                        <span><b>Data: </b>25/01/2026</span>
-                    </div>
-                    <div class="event-detail">
-                        <span><b>Local: </b>PATOS/PB</span>
-                    </div>
-                    <p class="mt-4 text-base font-bold text-amber-600">CLIQUE NO CARTAZ</p>
-                </div>
-            </div>
-            <div class="event-container">
-                <a href="https://isaacssilva.com.br/album/1afcaa-copa-patos-de-jiu-jitsu-2026" class="event-banner">
-                    <img src="img/SENOGIPATOSAC.jpeg" alt="Banner do Senogi patos">
-                </a>
-                <div class="event-info">
-                    <h2>FOTOS SENOGI PATOS</h2>
-                    <div class="event-detail">
-                        <span><b>Data: </b>25/01/2026</span>
-                    </div>
-                    <div class="event-detail">
-                        <span><b>Local: </b>PATOS/PB</span>
-                    </div>
-                    <p class="mt-4 text-base font-bold text-amber-600">CLIQUE NO CARTAZ</p>
-                </div>
-            </div>
-            <div class="event-container">
-                <a href="https://isaacssilva.com.br/album/19b00f-open-bbc-jiu-jitsu" class="event-banner">
-                    <img src="img/BBC.jpg" alt="Banner do BBC">
-                </a>
-                <div class="event-info">
-                    <h2>FOTOS BBC OPEN</h2>
-                    <div class="event-detail">
-                        <span><b>Data: </b>14/12/2025</span>
-                    </div>
-                    <div class="event-detail">
-                        <span><b>Local: </b>BELEM DO BREJO DO CRUZ/PB</span>
-                    </div>
-                    <p class="mt-4 text-base font-bold text-amber-600">CLIQUE NO CARTAZ</p>
-                </div>
-            </div>
-            <div class="event-container">
-                <a href="https://isaacssilva.com.br/album/189e5a-fotos-oficiais-do-senogi-2025" class="event-banner">
-                    <img src="img/senogicaico.JPG" alt="Banner do Senogi CAICO">
-                </a>
-                <div class="event-info">
-                    <h2>FOTOS SENOGI CAICÓ</h2>
-                    <div class="event-detail">
-                        <span><b>Data: </b>23/11/2025</span>
-                    </div>
-                    <div class="event-detail">
-                        <span><b>Local: </b>CAICÓ/RN</span>
-                    </div>
-                    <p class="mt-4 text-base font-bold text-amber-600">CLIQUE NO CARTAZ</p>
-                </div>
-            </div>
-            
+<main class="main-content">
+
+    <section class="page-heading">
+        <span class="section-tag">ARENA COMPETIDOR</span>
+
+        <h1>FOTOS DOS <span>EVENTOS</span></h1>
+
+        <p>
+            Reviva os melhores momentos das competições.
+            Encontre seu evento e confira as fotografias.
+        </p>
+
+        <div class="events-count">
+            <strong>09</strong> EVENTOS CADASTRADOS
         </div>
+    </section>
+
+    <section class="event-list">
+
+        <!-- 2025 -->
+
+        <a href="https://isaacssilva.com.br/album/189e5a-fotos-oficiais-do-senogi-2025"
+           class="event-card" target="_blank" rel="noopener noreferrer">
+            <div class="event-card-content">
+                <span class="event-date">23 NOVEMBRO 2025</span>
+                <h2>Fotos SENOGI Caicó</h2>
+                <div class="event-location">📍 CAICÓ/RN</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">VER ÁLBUM DE FOTOS</span>
+                <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <a href="https://isaacssilva.com.br/album/19b00f-open-bbc-jiu-jitsu"
+           class="event-card" target="_blank" rel="noopener noreferrer">
+            <div class="event-card-content">
+                <span class="event-date">14 DEZEMBRO 2025</span>
+                <h2>Fotos BBC Open</h2>
+                <div class="event-location">📍 BELÉM DO BREJO DO CRUZ/PB</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">VER ÁLBUM DE FOTOS</span>
+                <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <!-- 2026 -->
+
+        <a href="https://isaacssilva.com.br/album/1afcaa-copa-patos-de-jiu-jitsu-2026"
+           class="event-card" target="_blank" rel="noopener noreferrer">
+            <div class="event-card-content">
+                <span class="event-date">25 JANEIRO 2026</span>
+                <h2>Fotos Copa Patos</h2>
+                <div class="event-location">📍 PATOS/PB</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">VER ÁLBUM DE FOTOS</span>
+                <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <a href="https://isaacssilva.com.br/album/1afcaa-copa-patos-de-jiu-jitsu-2026"
+           class="event-card" target="_blank" rel="noopener noreferrer">
+            <div class="event-card-content">
+                <span class="event-date">25 JANEIRO 2026</span>
+                <h2>Fotos SENOGI Patos</h2>
+                <div class="event-location">📍 PATOS/PB</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">VER ÁLBUM DE FOTOS</span>
+                <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <a href="https://banlek.com/album/20a570"
+           class="event-card" target="_blank" rel="noopener noreferrer">
+            <div class="event-card-content">
+                <span class="event-date">17 MAIO 2026</span>
+                <h2>Fotos Open Caicó</h2>
+                <div class="event-location">📍 CAICÓ/RN</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">VER ÁLBUM DE FOTOS</span>
+                <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <article class="event-card disabled">
+            <div class="event-card-content">
+                <span class="event-date">30 AGOSTO 2026</span>
+                <h2>BBC Open de Jiu-Jitsu – 2ª Edição</h2>
+                <div class="event-location">📍 BELÉM DO BREJO DO CRUZ/PB</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">ÁLBUM NÃO INFORMADO</span>
+                <span>📷</span>
+            </div>
+        </article>
+
+        <article class="event-card disabled">
+            <div class="event-card-content">
+                <span class="event-date">06 SETEMBRO 2026</span>
+                <h2>Campo Grande Open de Jiu-Jitsu</h2>
+                <div class="event-location">📍 CAMPO GRANDE/RN</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">ÁLBUM NÃO INFORMADO</span>
+                <span>📷</span>
+            </div>
+        </article>
+
+        <article class="event-card disabled">
+            <div class="event-card-content">
+                <span class="event-date">27 SETEMBRO 2026</span>
+                <h2>Open Catolé de Jiu-Jitsu</h2>
+                <div class="event-location">📍 CATOLÉ DO ROCHA/PB</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">ÁLBUM NÃO INFORMADO</span>
+                <span>📷</span>
+            </div>
+        </article>
+
+        <article class="event-card upcoming disabled">
+            <div class="event-card-content">
+                <span class="event-date">13 DEZEMBRO 2026</span>
+                <h2>Copa Faixa Branca de Jiu-Jitsu – 1ª Edição</h2>
+                <div class="event-location">📍 LOCAL A DEFINIR</div>
+            </div>
+            <div class="event-card-footer">
+                <span class="action">PRÓXIMO EVENTO</span>
+                <span>★</span>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div class="footer-col footer-logo">
+            <img src="img/arena2.png" alt="Arena Competidor">
+            <small>Sua vitória começa aqui.</small>
+        </div>
+
+        <div class="footer-col footer-social">
+            <h3>SIGA-NOS</h3>
+
+            <a href="https://instagram.com/arenacompetidor"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="social-link-container">
+
+                <svg class="social-icon-svg" viewBox="0 0 24 24">
+                    <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1M12 0C8.7 0 8.3 0 7 .1 5.6.2 4.7.4 3.9.7 3 .9 2.3 1.4 1.6 2.1.9 2.8.4 3.5.2 4.4 0 5.2-.2 6.1-.3 7.5-.4 8.8-.4 9.2-.4 12.5s0 3.7.1 5c.1 1.4.3 2.3.6 3.1.3.9.8 1.6 1.5 2.3.7.7 1.4 1.2 2.3 1.5.8.3 1.7.5 3.1.6 1.3.1 1.7.1 5 .1s3.7 0 5-.1c1.4-.1 2.3-.3 3.1-.6.9-.3 1.6-.8 2.3-1.5.7-.7 1.2-1.4 1.5-2.3.3-.8.5-1.7.6-3.1.1-1.3.1-1.7.1-5s0-3.7-.1-5c-.1-1.4-.3-2.3-.6-3.1-.3-.9-.8-1.6-1.5-2.3C22.6 1.4 21.9.9 21 .7c-.8-.3-1.7-.5-3.1-.6C16.6 0 16.2 0 12.9 0H12zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.5-10.4a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9z"/>
+                </svg>
+
+                @arenacompetidor
+            </a>
+        </div>
+
+        <div class="footer-col footer-links">
+            <h3>LINKS ÚTEIS</h3>
+            <ul>
+                <li><a href="ranking.html">Rankings</a></li>
+                <li><a href="cadastre_seu_evento.html">Cadastre seu Evento</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </div>
+
     </div>
-    
-    <footer class="footer">
-        <div class="footer-content">
-            
-            <div class="footer-col footer-logo">
-                <img src="img/arena2.png" alt="Arena Competidor Logo" title="Arena Competidor">
-                <small>Sua vitória começa aqui.</small>
-            </div>
-            
-            <div class="footer-col footer-social">
-                <h3>Siga-nos</h3>
-                <a href="https://instagram.com/arenacompetidor" target="_blank" rel="noopener noreferrer" class="social-link-container">
-                    <svg class="social-icon-svg" viewBox="0 0 24 24">
-                        <path fill="currentColor" d="M12 0c-3.35 0-3.79.01-5.12.08-1.33.06-2.27.28-3.07.59s-1.44.75-1.99 1.3c-.55.55-1.02 1.25-1.3 1.99-.31.8-.53 1.74-.59 3.07-.07 1.33-.08 1.77-.08 5.12s.01 3.79.08 5.12c.06 1.33.28 2.27.59 3.07s.75 1.44 1.3 1.99c.55.55 1.25 1.02 1.99 1.3.8.31 1.74.53 3.07.59 1.33.07 1.77.08 5.12.08s3.79-.01 5.12-.08c1.33-.06 2.27-.28 3.07-.59s1.44-.75 1.99-1.3c.55-.55 1.02-1.25 1.3-1.99.31-.8.53-1.74.59-3.07.07-1.33.08-1.77.08-5.12s-.01-3.79-.08-5.12c-.06-1.33-.28-2.27-.59-3.07s-.75-1.44-1.3-1.99c-.55-.55-1.25-1.02-1.99-1.3-.8-.31-1.74-.53-3.07-.59-1.33-.07-1.77-.08-5.12-.08zm0 2.2c3.27 0 3.68.01 4.96.07 1.15.05 1.78.25 2.16.4s.69.41.95.66c.26.26.46.59.66.95.15.38.35 1.01.4 2.16.06 1.28.07 1.69.07 4.96s-.01 3.68-.07 4.96c-.05 1.15-.25 1.78-.4 2.16s-.41.69-.66.95c-.26.26-.59.46-.95.66-.38.15-1.01.35-2.16.4-1.28.06-1.69.07-4.96.07s-3.68-.01-4.96-.07c-1.15-.05-1.78-.25-2.16-.4s-.69-.41-.95-.66c-.26-.26-.46-.59-.66-.95-.15-.38-.35-1.01-.4-2.16-.06-1.28-.07-1.69-.07-4.96s.01-3.68.07-4.96c.05-1.15.25-1.78.4-2.16s.41-.69.66-.95c.26-.26.59-.46.95-.66.38-.15 1.01-.35 2.16-.4 1.28-.06 1.69-.07 4.96-.07zM12 6.8c-2.88 0-5.2 2.32-5.2 5.2s2.32 5.2 5.2 5.2 5.2-2.32 5.2-5.2-2.32-5.2-5.2-5.2zm0 8.2c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm5.75-8.5c-.7 0-1.25.55-1.25 1.25s.55 1.25 1.25 1.25 1.25-.55 1.25-1.25-.55-1.25-1.25-1.25z"/>
-                    </svg>
-                    <span class="social-link">@arenacompetidor</span>
-                </a>
-            </div>
-            
-            <div class="footer-col footer-links">
-                <h3>Links Úteis</h3>
-                <ul>
-                    <li><a href="ranking.html">Rankings</a></li>
-                    <li><a href="cadastre_seu_evento.html">Cadastre seu Evento</a></li>
-                    <li><a href="contato.html">Contato</a></li>
-                </ul>
-            </div>
-            
-        </div>
-        <div class="footer-copyright">
-            &copy; 2026 Arena Competidor. Todos os direitos reservados.
-        </div>
-    </footer>
-    <a href="https://wa.me/5584987513740?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20o%20suporte." class="whatsapp-fixed-text-button" target="_blank" rel="noopener noreferrer">
+
+    <div class="footer-copyright">
+        &copy; 2026 Arena Competidor. Todos os direitos reservados.
+    </div>
+
+</footer>
+
+<a href="https://wa.me/5584987513740?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20o%20suporte"
+   class="whatsapp-fixed-text-button"
+   target="_blank"
+   rel="noopener noreferrer">
+
     <svg class="whatsapp-icon-only" viewBox="0 0 16 16">
-        <path fill="currentColor" d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.601 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.535c0-3.626 2.951-6.574 6.591-6.574A6.56 6.56 0 0 1 14.37 7.923c0 3.626-2.951 6.574-6.59 6.574zm-1.896-1.042c-.114-.075-.24-.131-.371-.176-.131-.045-.27-.067-.41-.067-.14 0-.279.022-.41.067s-.257.101-.371.176c-.228.147-.492.219-.79.219-.298 0-.562-.072-.79-.219-.228-.147-.393-.341-.497-.577-.104-.236-.156-.499-.156-.789 0-.29.052-.553.156-.789.104-.236.269-.43.497-.577.228-.147.492-.219.79-.219.298 0 .562.072.79.219.228.147.393.341.497.577.104.236.156.499.156.789 0 .29-.052.553-.156.789-.104.236-.269.43-.497.577z"/>
+        <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93a7.9 7.9 0 0 0-2.327-5.607zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.535c0-3.626 2.951-6.574 6.591-6.574A6.56 6.56 0 0 1 14.37 7.923c0 3.626-2.951 6.574-6.59 6.574z"/>
     </svg>
+
     <span class="whatsapp-text-visible">Fale com o Suporte</span>
 </a>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navMenu = document.getElementById('main-menu');
-        const navLinks = navMenu.querySelectorAll('a');
-
-        // Função para alternar o estado do menu
-        function toggleMenu() {
-            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true' || false;
-            menuToggle.setAttribute('aria-expanded', !isExpanded);
-            menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        }
-
-        // Ação de clique no botão hamburguer
-        menuToggle.addEventListener('click', toggleMenu);
-
-        // Fecha o menu ao clicar em um link (útil no mobile)
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                // Verifica se a largura da tela é menor ou igual a 768px (o ponto de quebra que definimos no CSS)
-                if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
-                    toggleMenu(); // Fecha o menu
-                }
-            });
-        });
-    });
-</script>
 
 </body>
 </html>
