@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ACTV - Transmissão Automática</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* OVERLAY PRINCIPAL */
+
+#main-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+}
+
+/* LOGO SUPERIOR */
+
+#brand-logo {
+    position: absolute;
+    top: 28px;
+    right: 32px;
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.75));
+}
+
+/* LOGO INFERIOR */
+
+#brand-logo-bottom {
+    position: absolute;
+    bottom: 28px;
+    right: 32px;
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,.75));
+}
+
+/* RELÓGIO */
+
+#clock-container {
+    position: absolute;
+    left: 30px;
+    top: 28px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    height: 43px;
+    padding: 0 16px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(15,23,42,.96),
+        rgba(2,6,23,.97)
+    );
+
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 9px;
+
+    box-shadow: 0 5px 18px rgba(0,0,0,.45);
+    color: white;
+}
+
+/* INDICADOR AO VIVO */
+
+#live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239,68,68,.8);
+    animation: pulseLive 1.5s infinite;
+}
+
+#live-text {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+#separator {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,.22);
+}
+
+#clock-time {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes pulseLive {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .4;
+        transform: scale(.82);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="overlay">
+
+    <div id="main-overlay">
+
+        <!-- LOGO SUPERIOR DIREITA -->
+
+        <img
+            id="brand-logo"
+            src="ACTV.png"
+            alt="Arena Competidor TV">
+
+        <!-- RELÓGIO SUPERIOR ESQUERDA -->
+
+        <div id="clock-container">
+
+            <span id="live-dot"></span>
+
+            <span id="live-text">AO VIVO</span>
+
+            <span id="separator"></span>
+
+            <span id="clock-time">00:00:00</span>
+
+        </div>
+
+        <!-- LOGO INFERIOR DIREITA -->
+
+        
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================
+   RELÓGIO EM TEMPO REAL
+========================================= */
+
+function atualizarRelogio() {
+
+    const agora = new Date();
+
+    const horario = new Intl.DateTimeFormat(
+        "pt-BR",
+        {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hourCycle: "h23"
+        }
+    ).format(agora);
+
+    document.getElementById("clock-time").textContent = horario;
+
+}
+
+atualizarRelogio();
+
+setInterval(atualizarRelogio, 1000);
+
+</script>
+
+</body>
+</html>
