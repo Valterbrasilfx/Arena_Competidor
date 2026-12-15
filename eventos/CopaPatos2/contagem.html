@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa Patos de Jiu-jitsu | Inscrições em Breve</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle,
+                rgba(229, 9, 20, 0.18) 0%,
+                rgba(0,0,0,0) 75%
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            padding: 25px 20px;
+            max-width: 550px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .badge {
+            background-color: #e50914;
+            color: #ffffff;
+            padding: 9px 20px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+            color: #ffffff;
+        }
+
+        h1 span {
+            color: #e50914;
+            display: block;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #ffffff;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #dddddd;
+            margin-bottom: 30px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .countdown-title {
+            font-size: 0.9rem;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(229, 9, 20, 0.5);
+            border-radius: 8px;
+            padding: 18px 5px;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.08);
+        }
+
+        .time-box strong {
+            display: block;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #e50914;
+            line-height: 1.2;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 0.65rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+            font-weight: 700;
+        }
+
+        .date-info {
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .date-info span {
+            color: #e50914;
+        }
+
+        .alert-box {
+            border-left: 4px solid #e50914;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 18px;
+            border-radius: 0 8px 8px 0;
+            font-style: italic;
+            text-align: left;
+        }
+
+        .alert-box strong {
+            color: #ffffff;
+            display: block;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            font-style: normal;
+            margin-bottom: 5px;
+        }
+
+        .alert-box span {
+            color: #cccccc;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .open-message {
+            display: none;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid #22c55e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .open-message strong {
+            display: block;
+            color: #22c55e;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .open-message span {
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            p {
+                font-size: 0.9rem;
+            }
+
+            .time-box {
+                padding: 15px 3px;
+            }
+
+            .time-box strong {
+                font-size: 1.5rem;
+            }
+
+            .time-box span {
+                font-size: 0.55rem;
+            }
+
+            .badge {
+                font-size: 0.75rem;
+                padding: 7px 15px;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .countdown {
+                gap: 5px;
+            }
+
+            .time-box strong {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="badge" id="badge">Inscrições em breve</div>
+
+        <h1>
+            Prepare-se para a
+            <span>Copa Patos</span>
+        </h1>
+
+        <div class="subtitle">de Jiu-Jitsu</div>
+
+      
+
+        <div class="countdown-title" id="countdownTitle">
+            As inscrições começam em:
+        </div>
+
+        <div class="countdown" id="countdown">
+
+            <div class="time-box">
+                <strong id="days">00</strong>
+                <span>Dias</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="hours">00</strong>
+                <span>Horas</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="minutes">00</strong>
+                <span>Minutos</span>
+            </div>
+
+            <div class="time-box">
+                <strong id="seconds">00</strong>
+                <span>Segundos</span>
+            </div>
+
+        </div>
+
+        <div class="date-info">
+            <span>21 DE DEZEMBRO DE 2026</span>
+            <br>
+            ÀS 12H00 (MEIO-DIA)
+        </div>
+
+        <div class="open-message" id="openMessage">
+            <strong>INSCRIÇÕES LIBERADAS!</strong>
+            <span>As inscrições estão abertas. Acesse a plataforma Arena Competidor.</span>
+        </div>
+
+        <div class="alert-box" id="alertBox">
+            <strong>Fique ligado!</strong>
+            <span>
+                Em breve você poderá garantir sua vaga.
+                Acompanhe as novidades nos canais oficiais
+                da Arena Competidor.
+            </span>
+        </div>
+
+    </div>
+
+    <script>
+        // Data de abertura: 21/12/2026 às 12h, horário de Brasília.
+        const openingDate = new Date('2026-12-21T12:00:00-03:00').getTime();
+
+        function updateCountdown() {
+
+            const now = Date.now();
+            const difference = openingDate - now;
+
+            if (difference <= 0) {
+
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+
+                document.getElementById('badge').textContent = 'Inscrições abertas!';
+                document.getElementById('countdownTitle').textContent = 'Chegou a hora!';
+
+                document.getElementById('openMessage').style.display = 'block';
+                document.getElementById('alertBox').style.display = 'none';
+
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
