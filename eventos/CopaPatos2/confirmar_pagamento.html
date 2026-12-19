@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#080808">
+
+
+
+  <title>Pagamento de inscrição | Arena Competidor</title>
+
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+
+  <style>
+
+    :root {
+
+      --black: #080808;
+
+      --dark: #151515;
+
+      --gray: #777;
+
+      --light: #f5f5f5;
+
+      --border: #e7e7e7;
+
+      --green: #16834a;
+
+      --red: #d93636;
+
+      --yellow: #e9a400;
+
+    }
+
+
+
+    * {
+
+      box-sizing: border-box;
+
+      margin: 0;
+
+      padding: 0;
+
+    }
+
+
+
+    body {
+
+      font-family: 'Plus Jakarta Sans', sans-serif;
+
+      background: #f3f4f6;
+
+      color: #171717;
+
+      min-height: 100vh;
+
+    }
+
+
+
+    header {
+
+      background: var(--black);
+
+      padding: 14px 20px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 10;
+
+      box-shadow: 0 3px 15px #0002;
+
+    }
+
+
+
+    header img {
+
+      width: 175px;
+
+      max-height: 55px;
+
+      object-fit: contain;
+
+    }
+
+
+
+    .container {
+
+      width: 100%;
+
+      max-width: 720px;
+
+      margin: 35px auto;
+
+      padding: 0 16px 45px;
+
+    }
+
+
+
+    .intro {
+
+      text-align: center;
+
+      margin-bottom: 25px;
+
+    }
+
+
+
+    .intro h1 {
+
+      font-size: 25px;
+
+      font-weight: 800;
+
+      margin-bottom: 8px;
+
+      color: #111;
+
+    }
+
+
+
+    .intro p {
+
+      color: #777;
+
+      font-size: 13px;
+
+      line-height: 1.6;
+
+    }
+
+
+
+    .card {
+
+      background: white;
+
+      border-radius: 16px;
+
+      padding: 25px;
+
+      margin-bottom: 18px;
+
+      box-shadow: 0 5px 25px #00000008;
+
+      border: 1px solid #eeeeee;
+
+    }
+
+
+
+    .card-title {
+
+      font-size: 16px;
+
+      font-weight: 800;
+
+      margin-bottom: 8px;
+
+    }
+
+
+
+    .card-subtitle {
+
+      color: #777;
+
+      font-size: 12px;
+
+      line-height: 1.6;
+
+      margin-bottom: 20px;
+
+    }
+
+
+
+    .tabs {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 8px;
+
+      margin-bottom: 20px;
+
+    }
+
+
+
+    .tab {
+
+      border: 1px solid #ddd;
+
+      background: #fff;
+
+      padding: 13px 8px;
+
+      border-radius: 9px;
+
+      font-family: inherit;
+
+      font-weight: 700;
+
+      font-size: 12px;
+
+      cursor: pointer;
+
+      color: #555;
+
+      transition: .2s;
+
+    }
+
+
+
+    .tab.active {
+
+      background: #111;
+
+      border-color: #111;
+
+      color: white;
+
+    }
+
+
+
+    .field {
+
+      margin-bottom: 15px;
+
+    }
+
+
+
+    .field label {
+
+      display: block;
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      margin-bottom: 7px;
+
+    }
+
+
+
+    .field input {
+
+      width: 100%;
+
+      border: 1px solid #ddd;
+
+      background: #fafafa;
+
+      padding: 14px;
+
+      border-radius: 9px;
+
+      outline: none;
+
+      font-family: inherit;
+
+      font-size: 14px;
+
+      transition: .2s;
+
+    }
+
+
+
+    .field input:focus {
+
+      border-color: #111;
+
+      background: white;
+
+    }
+
+
+
+    .primary-btn {
+
+      width: 100%;
+
+      background: #111;
+
+      color: white;
+
+      border: 0;
+
+      border-radius: 9px;
+
+      padding: 15px;
+
+      font-family: inherit;
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+      transition: .2s;
+
+      margin-top: 5px;
+
+    }
+
+
+
+    .primary-btn:hover {
+
+      background: #333;
+
+    }
+
+
+
+    .primary-btn:disabled {
+
+      opacity: .6;
+
+      cursor: wait;
+
+    }
+
+
+
+    .message {
+
+      display: none;
+
+      padding: 13px;
+
+      border-radius: 9px;
+
+      font-size: 12px;
+
+      line-height: 1.6;
+
+      margin-top: 15px;
+
+    }
+
+
+
+    .message.error {
+
+      display: block;
+
+      color: #a52323;
+
+      background: #fff0f0;
+
+      border: 1px solid #ffd4d4;
+
+    }
+
+
+
+    .message.info {
+
+      display: block;
+
+      color: #725300;
+
+      background: #fff8df;
+
+      border: 1px solid #f5e4a5;
+
+    }
+
+
+
+    #resultado {
+
+      display: none;
+
+    }
+
+
+
+    .status {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      border-radius: 10px;
+
+      padding: 15px;
+
+      margin-bottom: 20px;
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+    }
+
+
+
+    .status.aguardando {
+
+      background: #fff7e3;
+
+      color: #8a6100;
+
+      border: 1px solid #f5e1a8;
+
+    }
+
+
+
+    .status.confirmado {
+
+      background: #e9f8ef;
+
+      color: #13733d;
+
+      border: 1px solid #c7ecd5;
+
+    }
+
+
+
+    .status-icon {
+
+      font-size: 22px;
+
+    }
+
+
+
+    .athlete-name {
+
+      font-size: 19px;
+
+      font-weight: 800;
+
+      margin-bottom: 4px;
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .ord {
+
+      color: #777;
+
+      font-size: 12px;
+
+      margin-bottom: 20px;
+
+    }
+
+
+
+    .section-label {
+
+      font-size: 11px;
+
+      color: #888;
+
+      font-weight: 800;
+
+      text-transform: uppercase;
+
+      letter-spacing: .6px;
+
+      margin: 20px 0 12px;
+
+    }
+
+
+
+    .data-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 12px;
+
+    }
+
+
+
+    .data-item {
+
+      background: #f7f7f7;
+
+      border-radius: 9px;
+
+      padding: 12px;
+
+      min-width: 0;
+
+    }
+
+
+
+    .data-item small {
+
+      display: block;
+
+      color: #888;
+
+      font-size: 10px;
+
+      font-weight: 700;
+
+      margin-bottom: 5px;
+
+      text-transform: uppercase;
+
+    }
+
+
+
+    .data-item strong {
+
+      font-size: 12px;
+
+      overflow-wrap: anywhere;
+
+    }
+
+
+
+    .payment-summary {
+
+      background: #f7f7f7;
+
+      border-radius: 12px;
+
+      padding: 17px;
+
+      margin-top: 15px;
+
+    }
+
+
+
+    .payment-line {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      gap: 12px;
+
+      padding: 7px 0;
+
+      font-size: 12px;
+
+      border-bottom: 1px solid #e9e9e9;
+
+    }
+
+
+
+    .payment-line:last-child {
+
+      border-bottom: 0;
+
+    }
+
+
+
+    .payment-line span {
+
+      color: #777;
+
+    }
+
+
+
+    .payment-line strong {
+
+      text-align: right;
+
+    }
+
+
+
+    .payment-line.total {
+
+      font-size: 15px;
+
+      font-weight: 800;
+
+      padding-top: 13px;
+
+    }
+
+
+
+    .payment-options {
+
+      margin-top: 25px;
+
+    }
+
+
+
+    .payment-heading {
+
+      font-size: 16px;
+
+      font-weight: 800;
+
+      margin-bottom: 6px;
+
+    }
+
+
+
+    .payment-description {
+
+      color: #777;
+
+      font-size: 12px;
+
+      line-height: 1.6;
+
+      margin-bottom: 17px;
+
+    }
+
+
+
+    .payment-method {
+
+      border: 1px solid #e6e6e6;
+
+      border-radius: 12px;
+
+      padding: 17px;
+
+      margin-bottom: 13px;
+
+    }
+
+
+
+    .method-title {
+
+      font-size: 13px;
+
+      font-weight: 800;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .pix-code {
+
+      width: 100%;
+
+      padding: 12px;
+
+      background: #f6f6f6;
+
+      border: 1px solid #e5e5e5;
+
+      border-radius: 8px;
+
+      font-size: 11px;
+
+      line-height: 1.5;
+
+      word-break: break-all;
+
+      color: #444;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .copy-btn {
+
+      width: 100%;
+
+      border: 0;
+
+      border-radius: 8px;
+
+      padding: 12px;
+
+      background: #111;
+
+      color: white;
+
+      font-family: inherit;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      cursor: pointer;
+
+    }
+
+
+
+    .qr-image {
+
+      display: block;
+
+      width: 100%;
+
+      max-width: 230px;
+
+      margin: 12px auto;
+
+      border-radius: 8px;
+
+      border: 1px solid #eee;
+
+    }
+
+
+
+    .nubank-key {
+
+      background: #f6f6f6;
+
+      border-radius: 8px;
+
+      padding: 12px;
+
+      text-align: center;
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      word-break: break-all;
+
+      margin-bottom: 10px;
+
+    }
+
+
+
+    .whatsapp-btn {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 9px;
+
+      width: 100%;
+
+      text-decoration: none;
+
+      background: #16834a;
+
+      color: white;
+
+      border-radius: 9px;
+
+      padding: 15px;
+
+      margin-top: 20px;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      text-align: center;
+
+    }
+
+
+
+    .whatsapp-btn:hover {
+
+      background: #116a3b;
+
+    }
+
+
+
+    .confirmed-box {
+
+      padding: 18px;
+
+      background: #e9f8ef;
+
+      border: 1px solid #c7ecd5;
+
+      color: #13733d;
+
+      border-radius: 12px;
+
+      margin-top: 20px;
+
+      font-size: 12px;
+
+      line-height: 1.7;
+
+    }
+
+
+
+    .confirmed-box strong {
+
+      display: block;
+
+      font-size: 15px;
+
+      margin-bottom: 5px;
+
+    }
+
+
+
+    .footer {
+
+      text-align: center;
+
+      color: #999;
+
+      font-size: 10px;
+
+      line-height: 1.7;
+
+      margin-top: 25px;
+
+    }
+
+
+
+    @media (max-width: 520px) {
+
+      .container {
+
+        margin-top: 22px;
+
+      }
+
+
+
+      .card {
+
+        padding: 19px;
+
+      }
+
+
+
+      .intro h1 {
+
+        font-size: 21px;
+
+      }
+
+
+
+      .data-grid {
+
+        gap: 8px;
+
+      }
+
+
+
+      .data-item {
+
+        padding: 10px;
+
+      }
+
+
+
+      .data-item strong {
+
+        font-size: 11px;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+  <img src="../../img/arena2.png" alt="Arena Competidor">
+
+</header>
+
+
+
+<main class="container">
+
+
+
+  <div class="intro">
+
+    <h1>PAGAMENTO DE INSCRIÇÃO</h1>
+
+    <p>Consulte sua inscrição e confira a situação do pagamento.</p>
+
+  </div>
+
+
+
+  <section class="card">
+
+
+
+    <div class="card-title">Localizar inscrição</div>
+
+    <div class="card-subtitle">
+
+      Informe o número ORD e sua data de nascimento para consultar seus dados.
+
+    </div>
+
+
+
+    <form id="formConsulta" onsubmit="buscarInscricao(event)">
+
+
+
+      <div id="campoOrd">
+
+
+
+        <div class="field">
+
+          <label for="ord">Número da inscrição (ORD)</label>
+
+          <input
+
+            type="text"
+
+            id="ord"
+
+            placeholder="Digite o número ORD"
+
+            autocomplete="off"
+
+          >
+
+        </div>
+
+
+
+        <div class="field">
+
+          <label for="nascimento">Data de nascimento</label>
+
+          <input
+
+            type="date"
+
+            id="nascimento"
+
+          >
+
+        </div>
+
+
+
+      </div>
+
+
+
+      <button type="submit" class="primary-btn" id="btnBuscar">
+
+        CONSULTAR INSCRIÇÃO
+
+      </button>
+
+
+
+    </form>
+
+
+
+    <div id="mensagem" class="message"></div>
+
+
+
+  </section>
+
+
+
+  <section class="card" id="resultado">
+
+
+
+    <div id="statusContainer"></div>
+
+
+
+    <div class="athlete-name" id="nomeAtleta"></div>
+
+    <div class="ord" id="ordAtleta"></div>
+
+
+
+    <div class="section-label">Dados da inscrição</div>
+
+
+
+    <div class="data-grid">
+
+      <div class="data-item">
+
+        <small>Equipe</small>
+
+        <strong id="equipe"></strong>
+
+      </div>
+
+
+
+      <div class="data-item">
+
+        <small>Professor</small>
+
+        <strong id="professor"></strong>
+
+      </div>
+
+
+
+      <div class="data-item">
+
+        <small>Faixa</small>
+
+        <strong id="faixa"></strong>
+
+      </div>
+
+
+
+      <div class="data-item">
+
+        <small>Categoria</small>
+
+        <strong id="categoria"></strong>
+
+      </div>
+
+
+
+      <div class="data-item">
+
+        <small>Peso</small>
+
+        <strong id="peso"></strong>
+
+      </div>
+
+
+
+      <div class="data-item">
+
+        <small>Absoluto</small>
+
+        <strong id="absoluto"></strong>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="section-label">Informações do pagamento</div>
+
+
+
+    <div class="payment-summary">
+
+
+
+      <div class="payment-line">
+
+        <span>Valor total</span>
+
+        <strong id="valorTotal"></strong>
+
+      </div>
+
+
+
+      <div class="payment-line">
+
+        <span>Valor recebido</span>
+
+        <strong id="valorRecebido"></strong>
+
+      </div>
+
+
+
+      <div class="payment-line">
+
+        <span>Valor pendente</span>
+
+        <strong id="valorPendente"></strong>
+
+      </div>
+
+
+
+      <div class="payment-line">
+
+        <span>Tipo de pagamento</span>
+
+        <strong id="tipoPagamento"></strong>
+
+      </div>
+
+
+
+      <div class="payment-line">
+
+        <span>Descrição</span>
+
+        <strong id="descricao"></strong>
+
+      </div>
+
+
+
+    </div>
+
+
+
+    <!-- EXIBIDO SOMENTE QUANDO AGUARDANDO -->
+
+    <div id="areaPagamento" class="payment-options" style="display:none">
+
+
+
+      <div class="payment-heading">Finalize seu pagamento</div>
+
+
+
+      <div class="payment-description">
+
+        Sua inscrição ainda está aguardando confirmação do pagamento.
+
+        Escolha uma das opções abaixo e envie o comprovante à organização.
+
+      </div>
+
+
+
+      <div class="payment-method">
+
+
+
+        <div class="method-title">01 — Mercado Pago | PIX Copia e Cola</div>
+
+
+
+        <div class="pix-code" id="codigoPix">00020101021126950014BR.GOV.BCB.PIX2573pix-qr.mercadopago.com/instore/ol/v2/A0hh2vD9DsFVCTLpU6qaXqlaR2D7NYUgtJqS5204000053039865802BR592562.810.446 VALTER SILVA B6009SAO PAULO62080504mpis63046EF7</div>
+
+
+
+        <button type="button" class="copy-btn" onclick="copiarPix()">
+
+          COPIAR CÓDIGO PIX
+
+        </button>
+
+
+
+      </div>
+
+
+
+      <div class="payment-method">
+
+
+
+        <div class="method-title">02 — Pagamento por QR Code</div>
+
+
+
+        <img
+
+          src="../../img/IMG_5482.jpg"
+
+          alt="QR Code para pagamento"
+
+          class="qr-image"
+
+        >
+
+
+
+        <p style="font-size:11px;color:#777;text-align:center">
+
+          Abra o aplicativo do seu banco e escaneie o QR Code.
+
+        </p>
+
+
+
+      </div>
+
+
+
+      <div class="payment-method">
+
+
+
+        <div class="method-title">03 — Nubank | PIX por chave aleatória</div>
+
+
+
+        <div class="nubank-key" id="chaveNubank">
+
+          7114989a-9d09-421b-be69-f2215cdb856d
+
+        </div>
+
+
+
+        <button type="button" class="copy-btn" onclick="copiarNubank()">
+
+          COPIAR CHAVE PIX
+
+        </button>
+
+
+
+      </div>
+
+
+
+      <div class="message info" style="display:block">
+
+        Após realizar o pagamento, envie o comprovante à organização
+
+        pelo WhatsApp para que sua inscrição seja confirmada.
+
+      </div>
+
+
+
+      <a href="#" id="whatsappAguardando" class="whatsapp-btn" target="_blank" rel="noopener">
+
+        ENVIAR COMPROVANTE PELO WHATSAPP
+
+      </a>
+
+
+
+    </div>
+
+
+
+    <!-- EXIBIDO SOMENTE QUANDO CONFIRMADO -->
+
+    <div id="areaConfirmado" style="display:none">
+
+
+
+      <div class="confirmed-box">
+
+        <strong>✓ PAGAMENTO CONFIRMADO!</strong>
+
+        O pagamento da sua inscrição foi confirmado pela organização.
+
+        Sua inscrição está regularizada. Obrigado por participar!
+
+      </div>
+
+
+
+      <a href="#" id="whatsappConfirmado" class="whatsapp-btn" target="_blank" rel="noopener">
+
+        FALAR COM A ORGANIZAÇÃO PELO WHATSAPP
+
+      </a>
+
+
+
+    </div>
+
+
+
+  </section>
+
+
+
+  <div class="footer">
+
+    ARENA COMPETIDOR<br>
+
+    Sistema de inscrições e gerenciamento esportivo.
+
+  </div>
+
+
+
+</main>
+
+
+
+<script>
+
+  // ==========================================
+
+  // CONFIGURAÇÕES
+
+  // ==========================================
+
+
+
+  const API_URL =
+
+    "https://script.google.com/macros/s/AKfycbzhoNgKNBMt8ksFXK5R-FJpidrHxcwpBAbDTY3zXi0rqZIrhJFOidzXIvVNcKj7Y_I/exec";
+
+
+
+  const WHATSAPP_ORGANIZACAO = "5584987513740";
+
+
+
+  const EVENTO = "OPEN CAICÓ JIU JITSU";
+
+
+
+  const PIX_MERCADO_PAGO =
+
+    "00020101021126950014BR.GOV.BCB.PIX2573pix-qr.mercadopago.com/instore/ol/v2/A0hh2vD9DsFVCTLpU6qaXqlaR2D7NYUgtJqS5204000053039865802BR592562.810.446 VALTER SILVA B6009SAO PAULO62080504mpis63046EF7";
+
+
+
+  const PIX_NUBANK =
+
+    "7114989a-9d09-421b-be69-f2215cdb856d";
+
+
+
+  let dadosAtletaAtual = null;
+
+  // ==========================================
+  // CONSULTA AO GOOGLE APPS SCRIPT
+  // ==========================================
+
+  function buscarInscricao(event) {
+    event.preventDefault();
+    esconderMensagem();
+    limparResultado();
+
+    const btn = document.getElementById("btnBuscar");
+    const ord = document.getElementById("ord").value.trim();
+    const nascimento = document.getElementById("nascimento").value;
+
+    if (!ord || !nascimento) {
+      mostrarMensagem("Informe o número ORD e a data de nascimento.", "error");
+      return;
+    }
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(nascimento)) {
+      mostrarMensagem("Confira a data de nascimento informada.", "error");
+      return;
+    }
+
+    const parametros = { acao: "consultar", ord: ord, nascimento: nascimento };
+    btn.disabled = true;
+    btn.textContent = "CONSULTANDO...";
+
+    consultarAPI(parametros)
+      .then(function(resposta) {
+        if (!resposta || !resposta.sucesso) {
+          throw new Error(resposta && resposta.mensagem
+            ? resposta.mensagem
+            : "Não foi possível localizar a inscrição.");
+        }
+        exibirResultado(resposta.inscricao);
+      })
+      .catch(function(erro) {
+        mostrarMensagem(erro.message || "Erro ao consultar a inscrição. Tente novamente.", "error");
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.textContent = "CONSULTAR INSCRIÇÃO";
+      });
+  }
+
+  function consultarAPI(parametros) {
+
+    return new Promise(function(resolve, reject) {
+
+      const callback = "arenaCallback_" +
+
+        Date.now() + "_" +
+
+        Math.floor(Math.random() * 100000);
+
+
+
+      const script = document.createElement("script");
+
+
+
+      const query = new URLSearchParams({
+
+        ...parametros,
+
+        callback: callback
+
+      });
+
+
+
+      let finalizado = false;
+
+
+
+      const timeout = setTimeout(function() {
+
+        concluirErro(
+
+          new Error("Tempo esgotado. Verifique a conexão e tente novamente.")
+
+        );
+
+      }, 20000);
+
+
+
+      function limpar() {
+
+        clearTimeout(timeout);
+
+        script.remove();
+
+        try {
+
+          delete window[callback];
+
+        } catch (e) {
+
+          window[callback] = undefined;
+
+        }
+
+      }
+
+
+
+      function concluirErro(erro) {
+
+        if (finalizado) return;
+
+        finalizado = true;
+
+        limpar();
+
+        reject(erro);
+
+      }
+
+
+
+      window[callback] = function(resposta) {
+
+        if (finalizado) return;
+
+        finalizado = true;
+
+        limpar();
+
+        resolve(resposta);
+
+      };
+
+
+
+      script.onerror = function() {
+
+        concluirErro(
+
+          new Error("Não foi possível conectar ao sistema de inscrições.")
+
+        );
+
+      };
+
+
+
+      script.src = API_URL + "?" + query.toString();
+
+      document.body.appendChild(script);
+
+    });
+
+  }
+
+
+
+  // ==========================================
+
+  // EXIBIÇÃO DOS DADOS
+
+  // ==========================================
+
+
+
+  function exibirResultado(atleta) {
+
+    dadosAtletaAtual = atleta;
+
+
+
+    const resultado = document.getElementById("resultado");
+
+    const statusContainer = document.getElementById("statusContainer");
+
+
+
+    resultado.style.display = "block";
+
+
+
+    preencher("nomeAtleta", atleta.nome);
+
+    preencher("ordAtleta", "INSCRIÇÃO ORD: " + valorOuTraco(atleta.ord));
+
+
+
+    preencher("equipe", atleta.equipe);
+
+    preencher("professor", atleta.professor);
+
+    preencher("faixa", atleta.faixa);
+
+    preencher("categoria", atleta.categoria);
+
+    preencher("peso", atleta.peso);
+
+    preencher("absoluto", atleta.absoluto);
+
+
+
+    preencher("valorTotal", formatarMoeda(atleta.valorTotal));
+
+    preencher("valorRecebido", formatarMoeda(atleta.valorRecebido));
+
+    preencher("valorPendente", formatarMoeda(atleta.valorPendente));
+
+    preencher("tipoPagamento", atleta.tipoPagamento);
+
+    preencher("descricao", atleta.descricao);
+
+
+
+    const status = String(atleta.status || "").toUpperCase();
+
+
+
+    if (status === "CONFIRMADO") {
+
+      statusContainer.innerHTML = `
+
+        <div class="status confirmado">
+
+          <span class="status-icon">✓</span>
+
+          PAGAMENTO CONFIRMADO
+
+        </div>
+
+      `;
+
+
+
+      document.getElementById("areaPagamento").style.display = "none";
+
+      document.getElementById("areaConfirmado").style.display = "block";
+
+
+
+      montarWhatsAppConfirmado(atleta);
+
+
+
+    } else {
+
+      statusContainer.innerHTML = `
+
+        <div class="status aguardando">
+
+          <span class="status-icon">!</span>
+
+          PAGAMENTO AGUARDANDO CONFIRMAÇÃO
+
+        </div>
+
+      `;
+
+
+
+      document.getElementById("areaPagamento").style.display = "block";
+
+      document.getElementById("areaConfirmado").style.display = "none";
+
+
+
+      montarWhatsAppAguardando(atleta);
+
+    }
+
+
+
+    esconderMensagem();
+
+
+
+    setTimeout(function() {
+
+      resultado.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "start"
+
+      });
+
+    }, 100);
+
+  }
+
+
+
+  function preencher(id, valor) {
+
+    document.getElementById(id).textContent = valorOuTraco(valor);
+
+  }
+
+
+
+  function valorOuTraco(valor) {
+
+    if (valor === null || valor === undefined || String(valor).trim() === "") {
+
+      return "Não informado";
+
+    }
+
+
+
+    return String(valor);
+
+  }
+
+
+
+  function formatarMoeda(valor) {
+    if (valor === null || valor === undefined || String(valor).trim() === "") {
+      return "Não informado";
+    }
+
+    const texto = String(valor).trim();
+    if (/R\$\s*/i.test(texto)) return texto;
+
+    const numero = typeof valor === "number"
+      ? valor
+      : Number(texto.includes(",")
+          ? texto.replace(/\./g, "").replace(",", ".")
+          : texto);
+
+    if (!Number.isFinite(numero)) return texto;
+
+    return numero.toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+  }
+
+
+  // MENSAGENS DE WHATSAPP
+
+  // ==========================================
+
+
+
+  function montarWhatsAppAguardando(atleta) {
+
+    const mensagem =
+
+`Olá, Arena Competidor!
+
+
+
+Consultei minha inscrição e estou entrando em contato para enviar o comprovante de pagamento.
+
+
+
+EVENTO: ${EVENTO}
+
+
+
+ATLETA: ${atleta.nome}
+
+ORD: ${atleta.ord}
+
+EQUIPE: ${valorOuTraco(atleta.equipe)}
+
+CATEGORIA: ${valorOuTraco(atleta.categoria)}
+
+
+
+VALOR TOTAL: ${formatarMoeda(atleta.valorTotal)}
+
+VALOR RECEBIDO: ${formatarMoeda(atleta.valorRecebido)}
+
+VALOR PENDENTE: ${formatarMoeda(atleta.valorPendente)}
+
+
+
+STATUS: AGUARDANDO CONFIRMAÇÃO
+
+
+
+Segue o comprovante para conferência e confirmação da minha inscrição.`;
+
+
+
+    document.getElementById("whatsappAguardando").href =
+
+      gerarLinkWhatsApp(mensagem);
+
+  }
+
+
+
+  function montarWhatsAppConfirmado(atleta) {
+
+    const mensagem =
+
+`Olá, Arena Competidor!
+
+
+
+Consultei minha inscrição e verifiquei que meu pagamento consta como CONFIRMADO.
+
+
+
+EVENTO: ${EVENTO}
+
+
+
+ATLETA: ${atleta.nome}
+
+ORD: ${atleta.ord}
+
+EQUIPE: ${valorOuTraco(atleta.equipe)}
+
+CATEGORIA: ${valorOuTraco(atleta.categoria)}
+
+
+
+VALOR TOTAL: ${formatarMoeda(atleta.valorTotal)}
+
+STATUS: PAGAMENTO CONFIRMADO
+
+
+
+Obrigado!`;
+
+
+
+    document.getElementById("whatsappConfirmado").href =
+
+      gerarLinkWhatsApp(mensagem);
+
+  }
+
+
+
+  function gerarLinkWhatsApp(mensagem) {
+
+    return "https://api.whatsapp.com/send?phone=" +
+
+      WHATSAPP_ORGANIZACAO +
+
+      "&text=" +
+
+      encodeURIComponent(mensagem);
+
+  }
+
+
+
+  // ==========================================
+
+  // CÓPIA DOS DADOS PIX
+
+  // ==========================================
+
+
+
+  async function copiarTexto(texto, botao) {
+
+    try {
+
+      await navigator.clipboard.writeText(texto);
+
+
+
+      const textoOriginal = botao.textContent;
+
+      botao.textContent = "COPIADO COM SUCESSO!";
+
+
+
+      setTimeout(function() {
+
+        botao.textContent = textoOriginal;
+
+      }, 2000);
+
+
+
+    } catch (erro) {
+
+      mostrarMensagem(
+
+        "Não foi possível copiar automaticamente. Selecione e copie o código manualmente.",
+
+        "error"
+
+      );
+
+    }
+
+  }
+
+
+
+  function copiarPix() {
+
+    copiarTexto(
+
+      PIX_MERCADO_PAGO,
+
+      document.querySelector("#areaPagamento .payment-method .copy-btn")
+
+    );
+
+  }
+
+
+
+  function copiarNubank() {
+
+    const botoes = document.querySelectorAll(
+
+      "#areaPagamento .payment-method .copy-btn"
+
+    );
+
+
+
+    copiarTexto(PIX_NUBANK, botoes[1]);
+
+  }
+
+
+
+  // ==========================================
+
+  // MENSAGENS E LIMPEZA
+
+  // ==========================================
+
+
+
+  function mostrarMensagem(texto, tipo) {
+
+    const mensagem = document.getElementById("mensagem");
+
+
+
+    mensagem.textContent = texto;
+
+    mensagem.className = "message " + tipo;
+
+    mensagem.style.display = "block";
+
+  }
+
+
+
+  function esconderMensagem() {
+
+    const mensagem = document.getElementById("mensagem");
+
+
+
+    mensagem.textContent = "";
+
+    mensagem.className = "message";
+
+    mensagem.style.display = "none";
+
+  }
+
+
+
+  function limparResultado() {
+
+    document.getElementById("resultado").style.display = "none";
+
+    dadosAtletaAtual = null;
+
+  }
+
+</script>
+
+
+
+</body>
+
+</html>
+
+
