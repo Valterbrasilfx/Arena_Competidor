@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Arena Competidor | Pagamento de Inscrição</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cor-primaria: #007bff;
+            --cor-secundaria: #343a40;
+            --cor-fundo: #f8f9fa;
+            --cor-texto: #495057;
+            --cor-borda: #dee2e6;
+            --cor-whatsapp: #25D366;
+            --cor-mercadopago: #009ee3;
+            --cor-nubank: #820ad1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* CABEÇALHO ORIGINAL */
+
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 15px 10px;
+            background-color: #000;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        header img {
+            width: 100%;
+            height: auto;
+            max-height: 70px;
+            max-width: 250px;
+            object-fit: contain;
+        }
+
+        .main-content {
+            margin-top: 120px;
+            width: 95%;
+            max-width: 500px;
+            flex-grow: 1;
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--cor-secundaria);
+            font-weight: 800;
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 22px;
+        }
+
+        .payment-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* RESUMO DA INSCRIÇÃO */
+
+        .payment-summary {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 22px;
+            border: 1px solid var(--cor-borda);
+        }
+
+        .payment-summary h2 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin: 0 0 12px 0;
+            letter-spacing: 1px;
+        }
+
+        .payment-details p {
+            font-size: 0.88rem;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .payment-details p span {
+            font-weight: 700;
+            color: var(--cor-secundaria);
+            text-align: right;
+        }
+
+        .alerta-resumo {
+            background-color: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .alerta-resumo strong {
+            color: #c53030;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .alerta-resumo p {
+            font-size: 0.78rem;
+            margin: 5px 0 0 0;
+            color: #742a2a;
+            line-height: 1.5;
+        }
+
+        /* TÍTULO DAS OPÇÕES */
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #343a40;
+            margin: 25px 0 6px;
+        }
+
+        .section-description {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin: 0 0 16px;
+        }
+
+        /* MERCADO PAGO - PRINCIPAL */
+
+        .mercadopago-card {
+            background: linear-gradient(145deg, #e8f7ff, #ffffff);
+            border: 2px solid var(--cor-mercadopago);
+            border-radius: 15px;
+            padding: 19px;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recommended {
+            display: inline-block;
+            background: var(--cor-mercadopago);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: .5px;
+            margin-bottom: 12px;
+        }
+
+        .payment-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 13px;
+        }
+
+        .payment-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        .payment-heading h3 {
+            font-size: 1rem;
+            margin: 0;
+            color: #263746;
+            font-weight: 800;
+        }
+
+        .payment-heading p {
+            font-size: 0.72rem;
+            margin: 3px 0 0;
+            color: #64748b;
+        }
+
+        .amount-box {
+            background: rgba(255,255,255,.85);
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        .amount-box small {
+            color: #64748b;
+            display: block;
+            font-size: .7rem;
+            margin-bottom: 4px;
+        }
+
+        .amount-box strong {
+            color: #263746;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .pix-code-label {
+            font-size: .73rem;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 7px;
+            display: block;
+        }
+
+        .pix-code {
+            width: 100%;
+            min-height: 78px;
+            resize: none;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            padding: 11px;
+            border-radius: 9px;
+            font-family: monospace;
+            font-size: .7rem;
+            color: #475569;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .btn-mercadopago {
+            width: 100%;
+            background: var(--cor-mercadopago);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 16px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+            margin-top: 12px;
+            box-shadow: 0 4px 12px rgba(0,158,227,.2);
+        }
+
+        .btn-mercadopago:hover {
+            background: #0089c7;
+            transform: translateY(-1px);
+        }
+
+        /* QR CODE */
+
+        .payment-option {
+            background: #fff;
+            border: 1px solid var(--cor-borda);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 17px;
+        }
+
+        .option-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+        }
+
+        .option-heading h3 {
+            font-size: .93rem;
+            margin: 0;
+            color: #343a40;
+            font-weight: 800;
+        }
+
+        .option-heading p {
+            margin: 3px 0 0;
+            font-size: .72rem;
+            color: #94a3b8;
+        }
+
+        .qrcode-section {
+            text-align: center;
+        }
+
+        #pix-qrcode-img {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            padding: 10px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 12px;
+            margin: 5px auto 12px;
+            background: white;
+            display: block;
+        }
+
+        .qr-instruction {
+            font-size: .76rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* NUBANK - SEGUNDA OPÇÃO */
+
+        .nubank-card {
+            background: linear-gradient(135deg, #f7ebff 0%, #ffffff 100%);
+            border: 1px solid #d8b4fe;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .nubank-card .payment-icon {
+            color: var(--cor-nubank);
+        }
+
+        .nubank-card .option-heading h3 {
+            color: var(--cor-nubank);
+        }
+
+        .nubank-key {
+            background: white;
+            border: 1px dashed #c084fc;
+            border-radius: 9px;
+            padding: 12px;
+            font-size: .75rem;
+            color: #581c87;
+            word-break: break-all;
+            line-height: 1.5;
+            margin: 12px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .btn-nubank {
+            width: 100%;
+            background: var(--cor-nubank);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: .9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-nubank:hover {
+            background: #6b08ae;
+        }
+
+        /* FAVORECIDO */
+
+        .beneficiary {
+            text-align: center;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 9px;
+            margin-top: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .beneficiary small {
+            color: #94a3b8;
+            display: block;
+            font-size: .68rem;
+            margin-bottom: 4px;
+        }
+
+        .beneficiary strong {
+            color: #334155;
+            font-size: .8rem;
+        }
+
+        /* WHATSAPP */
+
+        .receipt-section {
+            margin-top: 23px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .receipt-section h3 {
+            font-size: .95rem;
+            color: #343a40;
+            margin: 0 0 7px;
+            text-align: center;
+        }
+
+        .receipt-section p {
+            font-size: .77rem;
+            line-height: 1.5;
+            color: #64748b;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .btn-pay.whatsapp {
+            background-color: var(--cor-whatsapp);
+            color: white;
+            text-decoration: none;
+            padding: 17px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 800;
+            display: block;
+            font-size: .95rem;
+            box-shadow: 0 4px 10px rgba(37,211,102,.2);
+            transition: .2s;
+        }
+
+        .btn-pay.whatsapp:hover {
+            background: #1ebe5d;
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            padding: 30px 10px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: .75rem;
+        }
+
+        .security-note {
+            text-align: center;
+            font-size: .7rem;
+            color: #94a3b8;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .payment-container {
+                padding: 14px;
+            }
+
+            .payment-details p {
+                font-size: .78rem;
+            }
+
+            .amount-box strong {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .main-content {
+                margin-top: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="../../index.html">
+            <img src="../../img/arena2.png" alt="Arena Competidor Logo">
+        </a>
+    </header>
+
+    <main class="main-content">
+
+        <h1>Concluir Pagamento</h1>
+        <p class="subtitle">Finalize sua inscrição de maneira rápida e segura.</p>
+
+        <div class="payment-container">
+
+            <!-- RESUMO DA INSCRIÇÃO -->
+
+            <div class="payment-summary">
+
+                <h2>Resumo da Inscrição</h2>
+
+                <div class="payment-details">
+                    <p>
+                        <strong>Evento:</strong>
+                        <span>COPA PATOS DE JIU JITSU</span>
+                    </p>
+
+                    <p>
+                        <strong>Atleta:</strong>
+                        <span id="nome-atleta">Carregando...</span>
+                    </p>
+
+                    <p>
+                        <strong>Valor Total:</strong>
+                        <span id="valor-pagamento">Carregando...</span>
+                    </p>
+                </div>
+
+                <div class="alerta-resumo">
+                    <strong>⚠️ ENVIO DO COMPROVANTE OBRIGATÓRIO</strong>
+                    <p>
+                        Sua vaga só será confirmada após o envio do comprovante
+                        pelo WhatsApp ao final desta página.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- OPÇÕES DE PAGAMENTO -->
+
+            <h2 class="section-title">Escolha como deseja pagar</h2>
+
+            <p class="section-description">
+                Selecione uma das opções abaixo para realizar seu PIX.
+            </p>
+
+            <!-- 1. MERCADO PAGO -->
+
+            <section class="mercadopago-card">
+
+                <span class="recommended">★ OPÇÃO RECOMENDADA</span>
+
+                <div class="payment-heading">
+                   
+
+                    <div>
+                        <h3>PIX Mercado Pago</h3>
+                        <p>Copie o código e pague pelo seu banco.</p>
+                    </div>
+                </div>
+
+                <div class="amount-box">
+                    <small>Valor da inscrição</small>
+                    <strong id="valor-mercadopago">R$ 0,00</strong>
+                </div>
+
+                <label class="pix-code-label" for="mercadopago-code">
+                    CÓDIGO PIX COPIA E COLA
+                </label>
+
+                <textarea
+                    id="mercadopago-code"
+                    class="pix-code"
+                    readonly
+                    spellcheck="false"
+                >00020101021126950014BR.GOV.BCB.PIX2573pix-qr.mercadopago.com/instore/ol/v2/A0hh2vD9DsFVCTLpU6qaXqlaR2D7NYUgtJqS5204000053039865802BR592562.810.446 VALTER SILVA B6009SAO PAULO62080504mpis63046EF7</textarea>
+
+                <button
+                    class="btn-mercadopago"
+                    onclick="copiarTexto('mercadopago-code', this)"
+                >
+                    📋 COPIAR PIX COPIA E COLA
+                </button>
+
+                <div class="beneficiary">
+                    <small>Favorecido</small>
+                    <strong>ARENA COMPETIDOR LTDA.</strong>
+                </div>
+
+            </section>
+
+            <!-- 2. QR CODE -->
+
+            <section class="payment-option">
+
+                <div class="option-heading">
+                    
+
+                    <div>
+                        <h3>Pagamento por QR Code</h3>
+                        <p>Escaneie a imagem com o aplicativo do seu banco.</p>
+                    </div>
+                </div>
+
+                <div class="qrcode-section">
+
+                    <img
+                        id="pix-qrcode-img"
+                        src="../../img/IMG_5482.jpg"
+                        alt="QR Code para pagamento PIX"
+                    >
+
+                    <p class="qr-instruction">
+                        Abra o aplicativo do seu banco, selecione PIX,
+                        escolha pagar com QR Code e escaneie a imagem.
+                    </p>
+
+                </div>
+
+                <div class="beneficiary">
+                    <small>Favorecido</small>
+                    <strong>ARENA COMPETIDOR LTDA.</strong>
+                </div>
+
+            </section>
+
+            <!-- 3. NUBANK -->
+
+            <section class="nubank-card">
+
+                <div class="option-heading">
+                    
+
+                    <div>
+                        <h3>PIX Nubank</h3>
+                        <p>Outra alternativa para realizar seu pagamento.</p>
+                    </div>
+                </div>
+
+                <div class="nubank-key">
+                    7114989a-9d09-421b-be69-f2215cdb856d
+                </div>
+
+                <button
+                    class="btn-nubank"
+                    onclick="copiarTexto('nubank-key', this)"
+                >
+                    📋 COPIAR CHAVE PIX NUBANK
+                </button>
+
+                <div class="beneficiary">
+                    <small>Favorecido</small>
+                    <strong>ARENA COMPETIDOR LTDA.</strong>
+                </div>
+
+            </section>
+
+            <!-- ENVIO DO COMPROVANTE -->
+
+            <div class="receipt-section">
+
+                <h3>Já realizou o pagamento?</h3>
+
+                <p>
+                    Envie seu comprovante para nossa equipe pelo WhatsApp
+                    para que possamos confirmar sua inscrição.
+                </p>
+
+                <p>
+                    Valor a pagar:
+                    <strong id="valor-pix-info">R$ 0,00</strong>
+                </p>
+
+                <a
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-pay whatsapp"
+                    id="whatsapp-link"
+                >
+                    📲 ENVIAR COMPROVANTE AGORA
+                </a>
+
+            </div>
+
+            <p class="security-note">
+                Arena Competidor LTDA. · Sistema de inscrições e pagamentos.
+                <br>
+                Confira o valor e o favorecido antes de confirmar seu PIX.
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 Arena Competidor. Todos os direitos reservados.
+    </footer>
+
+    <script>
+
+        // FUNÇÃO PARA COPIAR PIX
+
+        async function copiarTexto(elementId, button) {
+
+            const elemento = document.getElementById(elementId);
+
+            const texto = elemento.value !== undefined
+                ? elemento.value
+                : elemento.innerText.trim();
+
+            const textoOriginal = button.innerText;
+
+            try {
+
+                if (navigator.clipboard && window.isSecureContext) {
+
+                    await navigator.clipboard.writeText(texto);
+
+                } else {
+
+                    const auxiliar = document.createElement('textarea');
+
+                    auxiliar.value = texto;
+                    auxiliar.style.position = 'fixed';
+                    auxiliar.style.opacity = '0';
+
+                    document.body.appendChild(auxiliar);
+
+                    auxiliar.select();
+
+                    const sucesso = document.execCommand('copy');
+
+                    document.body.removeChild(auxiliar);
+
+                    if (!sucesso) {
+                        throw new Error('Não foi possível copiar.');
+                    }
+                }
+
+                button.innerText = '✓ COPIADO COM SUCESSO!';
+
+                button.style.opacity = '0.85';
+
+                setTimeout(() => {
+
+                    button.innerText = textoOriginal;
+                    button.style.opacity = '1';
+
+                }, 2500);
+
+            } catch (erro) {
+
+                alert('Não foi possível copiar automaticamente. Selecione e copie o código manualmente.');
+
+            }
+        }
+
+
+        // CARREGAMENTO DOS DADOS DA INSCRIÇÃO
+
+        window.addEventListener('DOMContentLoaded', () => {
+
+            const params = new URLSearchParams(window.location.search);
+
+            const atleta = params.get('atleta') || 'Atleta não identificado';
+
+            const valorRaw = params.get('valor');
+
+            const valor = valorRaw !== null && valorRaw.trim() !== ''
+                ? Number(valorRaw.replace(',', '.'))
+                : 0;
+
+            const valorValido = Number.isFinite(valor) && valor >= 0
+                ? valor
+                : 0;
+
+            const valorFormatado = valorValido.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+
+            // INFORMAÇÕES DO ATLETA
+
+            document.getElementById('nome-atleta').innerText = atleta;
+
+            document.getElementById('valor-pagamento').innerText = valorFormatado;
+
+            document.getElementById('valor-pix-info').innerText = valorFormatado;
+
+            document.getElementById('valor-mercadopago').innerText = valorFormatado;
+
+
+            // LINK DO WHATSAPP
+
+            const whatsappLink = document.getElementById('whatsapp-link');
+
+            const telefone = '5584987513740';
+
+            const mensagem =
+                `Olá! Segue o comprovante de pagamento do atleta ${atleta} para o COPA PATOS DE JIU-JITSU. Valor: ${valorFormatado}.`;
+
+            whatsappLink.href =
+                `https://api.whatsapp.com/send?phone=${telefone}&text=${encodeURIComponent(mensagem)}`;
+
+        });
+
+    </script>
+
+</body>
+</html>
