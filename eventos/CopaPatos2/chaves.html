@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chaveamento | Arena Competidor</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* =========================================
+           CONFIGURAÇÕES GERAIS
+        ========================================= */
+
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #111827;
+            --text-secondary: #6b7280;
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* =========================================
+           CABEÇALHO
+        ========================================= */
+
+        header {
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            background-color: #000;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header img {
+            max-width: 250px;
+            width: 80%;
+            height: auto;
+        }
+
+        /* =========================================
+           CONTEÚDO PRINCIPAL
+        ========================================= */
+
+        .main-content {
+            margin-top: 140px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        /* =========================================
+           BOTÕES DE CHAVEAMENTO
+        ========================================= */
+
+        .opcoes-checagem {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .btn-checagem {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--radius);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .btn-checagem:hover {
+            background-color: #fff;
+            border-color: var(--primary-color);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            color: var(--primary-color);
+        }
+
+        .btn-checagem::after {
+            content: '→';
+            font-size: 1.4rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-checagem:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* =========================================
+           BOTÃO VOLTAR
+        ========================================= */
+
+        .btn-voltar-evento {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 14px 30px;
+            background-color: #111827;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid #111827;
+        }
+
+        .btn-voltar-evento:hover {
+            background-color: transparent;
+            color: #111827;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           RODAPÉ
+        ========================================= */
+
+        .footer {
+            padding: 40px 0;
+            width: 100%;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           POPUP DE BLOQUEIO
+        ========================================= */
+
+        body.modal-aberto {
+            overflow: hidden;
+        }
+
+        #bloqueio-chaveamento {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+
+            background: rgba(0, 0, 0, 0.72);
+
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .popup-contagem {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 35px 25px;
+            text-align: center;
+
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+
+            animation: aparecer 0.5s ease;
+        }
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        .popup-logo {
+            width: 190px;
+            max-width: 80%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .popup-contagem h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 10px;
+            color: #111827;
+        }
+
+        .popup-contagem p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 22px;
+        }
+
+        .popup-data {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 10px;
+            padding: 13px 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 22px;
+        }
+
+        /* TIMER */
+
+        .popup-timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .popup-timer-item {
+            background: linear-gradient(145deg, #111827, #1e3a8a);
+            color: white;
+            padding: 16px 5px;
+            border-radius: 12px;
+            min-width: 0;
+        }
+
+        .popup-timer-item span {
+            display: block;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .popup-timer-item small {
+            display: block;
+            margin-top: 7px;
+            font-size: 0.62rem;
+            color: #bfdbfe;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .popup-aviso {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #9ca3af;
+        }
+
+        .popup-aviso span {
+            margin-right: 5px;
+        }
+
+        /* =========================================
+           RESPONSIVIDADE
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            .main-content {
+                margin-top: 110px;
+                padding-bottom: 30px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .btn-checagem {
+                padding: 20px;
+                font-size: 1rem;
+            }
+
+            .btn-voltar-evento {
+                width: 100%;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .popup-contagem {
+                padding: 25px 15px;
+            }
+
+            .popup-contagem h2 {
+                font-size: 1.3rem;
+            }
+
+            .popup-timer {
+                gap: 5px;
+            }
+
+            .popup-timer-item {
+                padding: 13px 3px;
+            }
+
+            .popup-timer-item span {
+                font-size: 1.4rem;
+            }
+
+            .popup-timer-item small {
+                font-size: 0.55rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         CABEÇALHO
+    ========================================= -->
+
+    <header>
+
+        <a href="../../index.html">
+
+            <img src="../../img/arena2.png"
+                 alt="Arena Competidor Logo">
+
+        </a>
+
+    </header>
+
+
+    <!-- =========================================
+         CONTEÚDO DA PÁGINA
+    ========================================= -->
+
+    <div class="main-content">
+
+        <h1>CHAVEAMENTO</h1>
+
+        <p class="subtitle">
+            Selecione o tipo de visualização desejada
+        </p>
+
+
+        <div class="opcoes-checagem">
+
+            <a href="https://drive.google.com/file/d/1W3P5DMsguk8RksiCZeQWd6XP5Wb7mrWe/view?usp=sharing"
+               class="btn-checagem">
+
+                CATEGORIA GI (COM KIMONO)
+
+            </a>
+
+
+            <a href="https://drive.google.com/file/d/1EYAjVKJGKSKT2nu1kYqBTC7biV6CKuec/view?usp=sharing"
+               class="btn-checagem">
+
+                CATEGORIA NOGI (SEM KIMONO)
+
+            </a>
+
+
+            <a href="https://drive.google.com/file/d/1nbsAK-p04SgdLZAztbXyXjwqjr4-oNu2/view?usp=sharing"
+               class="btn-checagem">
+
+                ABSOLUTO GI (COM KIMONO)
+
+            </a>
+
+
+            <a href="https://drive.google.com/file/d/1VfDNDWHV_0kY7HW_SIwnV9WSOx9IL9-S/view?usp=sharing"
+               class="btn-checagem">
+
+                ABSOLUTO NOGI (SEM KIMONO)
+
+            </a>
+
+        </div>
+
+
+        <a href="https://arenacompetidor.com"
+           class="btn-voltar-evento">
+
+            ← Voltar ao Arena Competidor
+
+        </a>
+
+    </div>
+
+
+    <!-- =========================================
+         RODAPÉ
+    ========================================= -->
+
+    <div class="footer">
+
+        &copy; 2026 Arena Competidor. Todos os direitos reservados.
+
+    </div>
+
+
+    <!-- =========================================
+         POPUP DE BLOQUEIO
+    ========================================= -->
+
+    <div id="bloqueio-chaveamento"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="popup-titulo">
+
+        <div class="popup-contagem">
+
+            <img src="../../img/arena2.png"
+                 alt="Arena Competidor"
+                 class="popup-logo">
+
+
+            <h2 id="popup-titulo">
+                CHAVEAMENTO EM BREVE!
+            </h2>
+
+
+            <p>
+                Os chaveamentos estarão disponíveis em:
+            </p>
+
+
+            <div class="popup-data">
+
+                27 DE FEVEREIRO DE 2027 • ÀS 15H
+
+            </div>
+
+
+            <!-- CONTADOR -->
+
+            <div class="popup-timer" id="popup-timer">
+
+                <div class="popup-timer-item">
+
+                    <span id="popup-dias">00</span>
+
+                    <small>Dias</small>
+
+                </div>
+
+
+                <div class="popup-timer-item">
+
+                    <span id="popup-horas">00</span>
+
+                    <small>Horas</small>
+
+                </div>
+
+
+                <div class="popup-timer-item">
+
+                    <span id="popup-minutos">00</span>
+
+                    <small>Minutos</small>
+
+                </div>
+
+
+                <div class="popup-timer-item">
+
+                    <span id="popup-segundos">00</span>
+
+                    <small>Segundos</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="popup-aviso">
+
+                <span>🔒</span>
+
+                Acesso aos chaveamentos temporariamente bloqueado.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         SCRIPT DA CONTAGEM REGRESSIVA
+    ========================================= -->
+
+    <script>
+
+        (function() {
+
+            // DATA DO EVENTO
+            // 27 DE FEVEREIRO DE 2027
+            // HORÁRIO: 15:00 (BRASÍLIA - UTC-3)
+
+            const dataEvento = new Date(
+                "2027-02-27T15:00:00-03:00"
+            ).getTime();
+
+
+            const popup = document.getElementById(
+                "bloqueio-chaveamento"
+            );
+
+
+            const body = document.body;
+
+
+            function atualizarContagem() {
+
+                const agora = Date.now();
+
+                const distancia = dataEvento - agora;
+
+
+                // QUANDO CHEGAR A DATA DO EVENTO
+
+                if (distancia <= 0) {
+
+                    popup.style.display = "none";
+
+                    body.classList.remove("modal-aberto");
+
+                    clearInterval(intervalo);
+
+                    return;
+
+                }
+
+
+                // MANTÉM A PÁGINA BLOQUEADA
+
+                body.classList.add("modal-aberto");
+
+
+                // CÁLCULOS
+
+                const dias = Math.floor(
+                    distancia / (1000 * 60 * 60 * 24)
+                );
+
+
+                const horas = Math.floor(
+                    (distancia % (1000 * 60 * 60 * 24)) /
+                    (1000 * 60 * 60)
+                );
+
+
+                const minutos = Math.floor(
+                    (distancia % (1000 * 60 * 60)) /
+                    (1000 * 60)
+                );
+
+
+                const segundos = Math.floor(
+                    (distancia % (1000 * 60)) / 1000
+                );
+
+
+                // ATUALIZA O HTML
+
+                document.getElementById("popup-dias").textContent =
+                    String(dias).padStart(2, "0");
+
+
+                document.getElementById("popup-horas").textContent =
+                    String(horas).padStart(2, "0");
+
+
+                document.getElementById("popup-minutos").textContent =
+                    String(minutos).padStart(2, "0");
+
+
+                document.getElementById("popup-segundos").textContent =
+                    String(segundos).padStart(2, "0");
+
+            }
+
+
+            // EXECUÇÃO IMEDIATA
+
+            atualizarContagem();
+
+
+            // ATUALIZA A CADA SEGUNDO
+
+            const intervalo = setInterval(
+                atualizarContagem,
+                1000
+            );
+
+        })();
+
+    </script>
+
+</body>
+</html>
