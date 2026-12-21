@@ -19,6 +19,10 @@
             --radius: 16px;
         }
 
+        * {
+            text-transform: uppercase;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
@@ -381,7 +385,7 @@
 
         </div>
 
-        <div id="loading">Sincronizando Banco de Dados...</div>
+        <div id="loading">CARREGANDO TODOS OS ATLETAS INSCRITOS...</div>
         <div id="listaInscritos"></div>
 
     </div>
@@ -571,10 +575,8 @@
                     if (clean.includes("PROFESSOR")) colMap.PROFESSOR = c;
                 });
 
-                // Coluna R da planilha (índice 17).
-                // Status da inscrição.
-
-                colMap.STATUS = cabecalhoOriginal[17];
+                // CARREGA TODOS OS ATLETAS DA PLANILHA,
+                // SEM FILTRAR POR STATUS DE INSCRIÇÃO.
 
                 dadosAtletas = linhas.slice(1).map(linha => {
 
@@ -589,15 +591,8 @@
                     return obj;
 
                 }).filter(atleta => {
-
-                    // SOMENTE INSCRIÇÕES CONFIRMADAS NA COLUNA R.
-
-                    const status = (
-                        atleta[colMap.STATUS] || ''
-                    ).trim().toUpperCase();
-
-                    return status === 'CONFIRMADO';
-
+                    // IGNORA LINHAS TOTALMENTE VAZIAS.
+                    return Object.values(atleta).some(valor => valor.trim() !== '');
                 });
 
                 document.getElementById('loading').style.display = 'none';
@@ -703,7 +698,7 @@
 
             if (filtradosParaTabela.length === 0) {
                 container.innerHTML =
-                    '<p style="text-align:center;padding:30px;">Nenhum atleta confirmado encontrado.</p>';
+                    '<p style="text-align:center;padding:30px;">Nenhum atleta encontrado.</p>';
                 return;
             }
 
@@ -827,7 +822,6 @@
                                                     <th>Atleta</th>
                                                     <th>Equipe</th>
                                                     <th>Professor</th>
-                                                    <th>Status</th>
                                                 </tr>
                                             </thead>
 
@@ -873,14 +867,6 @@
 
                                                             <td data-label="Professor">
                                                                 ${a[colMap.PROFESSOR] || '---'}
-                                                            </td>
-
-                                                            <td data-label="Status">
-
-                                                                <span class="status-inscricao status-confirmado">
-                                                                    ${a[colMap.STATUS]}
-                                                                </span>
-
                                                             </td>
 
                                                         </tr>
