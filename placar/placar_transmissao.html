@@ -56,23 +56,13 @@ overflow:hidden;
 .left{
 border-radius:7px 0 0 7px;
 border-left:5px solid #FF2438;
-background:
-linear-gradient(110deg,
-#D00019 0%,
-#8D0B19 22%,
-#484044 55%,
-#292B30 100%);
+background:linear-gradient(110deg,#D00019 0%,#8D0B19 22%,#484044 55%,#292B30 100%);
 }
 
 .right{
 border-radius:0 7px 7px 0;
 border-right:5px solid #1685FF;
-background:
-linear-gradient(250deg,
-#0875E8 0%,
-#06499A 22%,
-#41444B 55%,
-#292B30 100%);
+background:linear-gradient(250deg,#0875E8 0%,#06499A 22%,#41444B 55%,#292B30 100%);
 }
 
 .player{
@@ -136,24 +126,28 @@ color:#fff;
 font-variant-numeric:tabular-nums;
 }
 
+/* VANTAGENS E PUNIÇÕES EM LINHA */
+
 .sub{
 display:flex;
-flex-direction:column;
-gap:4px;
+flex-direction:row;
+align-items:center;
+gap:clamp(5px,.5vw,12px);
 }
 
 .bubble{
-width:clamp(19px,1.5vw,35px);
-height:clamp(19px,1.5vw,35px);
-border-radius:4px;
+width:clamp(29px,2vw,48px);
+height:clamp(29px,2vw,48px);
+border-radius:5px;
 display:flex;
 align-items:center;
 justify-content:center;
-font-size:clamp(11px,.8vw,19px);
+font-size:clamp(15px,1.15vw,27px);
 font-weight:700;
 color:#fff;
 border:1px solid #FFFFFF25;
 box-shadow:0 2px 4px #0005;
+flex-shrink:0;
 }
 
 .adv{
@@ -163,6 +157,8 @@ background:linear-gradient(145deg,#34875B,#165C39);
 .pen{
 background:linear-gradient(145deg,#B43A3A,#741D25);
 }
+
+/* CRONÔMETRO */
 
 .clock{
 background:linear-gradient(180deg,#151619,#050506);
@@ -189,6 +185,8 @@ color:#898B91;
 font-weight:500;
 }
 
+/* CATEGORIA */
+
 .category{
 background:linear-gradient(90deg,#202125,#35373D,#202125);
 padding:clamp(5px,.5vw,12px) 30px;
@@ -206,6 +204,8 @@ white-space:nowrap;
 overflow:hidden;
 text-overflow:ellipsis;
 }
+
+/* TELA DE VENCEDOR */
 
 .winner{
 position:absolute;
@@ -245,30 +245,99 @@ color:#65D18B;
 margin-top:12px;
 }
 
+/* RESPONSIVIDADE */
+
 @media(max-width:800px){
-.stage{bottom:4vh;padding:0 1vw}
-.bar{height:62px;grid-template-columns:1fr 90px 1fr}
-.side{padding:0 5px;gap:4px}
+
+.stage{
+bottom:4vh;
+padding:0 1vw;
+}
+
+.bar{
+height:62px;
+grid-template-columns:1fr 90px 1fr;
+}
+
+.side{
+padding:0 5px;
+gap:4px;
+}
+
 .left{border-left-width:3px}
 .right{border-right-width:3px}
-.name{font-size:clamp(12px,2vw,18px)}
+
+.name{
+font-size:clamp(12px,2vw,18px);
+}
+
 .team{font-size:9px}
-.score{width:36px;height:44px;font-size:30px}
-.bubble{width:16px;height:16px;font-size:9px}
+
+.score{
+width:36px;
+height:44px;
+font-size:30px;
+}
+
+.bubble{
+width:25px;
+height:25px;
+font-size:13px;
+}
+
+.sub{gap:3px}
+
 .clock{font-size:25px}
-.clock:before{top:3px;font-size:7px}
-.category{min-width:200px;font-size:11px;padding:5px 15px}
+
+.clock:before{
+top:3px;
+font-size:7px;
+}
+
+.category{
+min-width:200px;
+font-size:11px;
+padding:5px 15px;
+}
+
 }
 
 @media(max-width:480px){
-.bar{grid-template-columns:1fr 72px 1fr;height:54px}
-.score{width:29px;height:38px;font-size:25px}
+
+.bar{
+grid-template-columns:1fr 72px 1fr;
+height:54px;
+}
+
+.side{
+padding:0 3px;
+gap:3px;
+}
+
+.score{
+width:25px;
+height:36px;
+font-size:23px;
+}
+
 .sub{gap:2px}
-.bubble{width:14px;height:14px;font-size:8px}
+
+.bubble{
+width:20px;
+height:20px;
+font-size:11px;
+}
+
 .name{font-size:11px}
 .team{font-size:8px}
+
 .clock{font-size:20px}
-.category{min-width:180px;font-size:10px}
+
+.category{
+min-width:180px;
+font-size:10px;
+}
+
 }
 </style>
 </head>
@@ -276,38 +345,54 @@ margin-top:12px;
 <body>
 
 <main class="stage">
+
 <section class="bar">
 
+<!-- ATLETA VERMELHO -->
+
 <div class="side left">
+
 <div class="player">
 <div class="name" id="name1">ATLETA AZUL</div>
 <div class="team" id="team1"></div>
 </div>
 
 <div class="score-group">
+
 <div class="sub">
 <div class="bubble adv" id="adv1">0</div>
 <div class="bubble pen" id="pen1">0</div>
 </div>
+
 <div class="score" id="points1">0</div>
+
 </div>
 </div>
+
+<!-- CRONÔMETRO -->
 
 <div class="clock" id="timer">00:00</div>
 
+<!-- ATLETA AZUL -->
+
 <div class="side right">
+
 <div class="score-group">
+
 <div class="score" id="points2">0</div>
+
 <div class="sub">
 <div class="bubble adv" id="adv2">0</div>
 <div class="bubble pen" id="pen2">0</div>
 </div>
+
 </div>
 
 <div class="player">
 <div class="name" id="name2">ATLETA BRANCO</div>
 <div class="team" id="team2"></div>
 </div>
+
 </div>
 
 </section>
@@ -315,23 +400,35 @@ margin-top:12px;
 <div class="category" id="category">
 ARENACOMPETIDOR.COM
 </div>
+
 </main>
 
+<!-- VENCEDOR -->
+
 <section class="winner" id="winner">
+
 <h1>VENCEDOR</h1>
+
 <strong id="winnerName"></strong>
+
 <div id="winnerTeam"></div>
+
 <span id="method"></span>
+
 </section>
+
+<!-- BIBLIOTECAS E ARQUIVOS ORIGINAIS -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script src="js/scoreboard.js"></script>
 
 <script>
+
 const $=id=>document.getElementById(id);
 
 function render(s){
+
 $('name1').textContent=s.atleta1.nome||'ATLETA AZUL';
 $('team1').textContent=s.atleta1.equipe||'';
 $('points1').textContent=s.atleta1.pontos;
@@ -344,25 +441,40 @@ $('points2').textContent=s.atleta2.pontos;
 $('adv2').textContent=s.atleta2.vantagens;
 $('pen2').textContent=s.atleta2.punicoes;
 
-$('timer').textContent=FightScore.formatTime(FightScore.remaining(s));
+$('timer').textContent=
+FightScore.formatTime(FightScore.remaining(s));
 
-$('category').textContent=s.categoria||'ARENACOMPETIDOR.COM';
+$('category').textContent=
+s.categoria||'ARENACOMPETIDOR.COM';
 
 const done=s.lutaFinalizada&&s.nomeVencedor;
 
 $('winner').classList.toggle('show',!!done);
-$('winnerName').textContent=done?s.nomeVencedor:'';
-$('winnerTeam').textContent=done?(s.equipeVencedor||''):'';
-$('method').textContent=done?(s.comoTerminou||''):'';
+
+$('winnerName').textContent=
+done?s.nomeVencedor:'';
+
+$('winnerTeam').textContent=
+done?(s.equipeVencedor||''):'';
+
+$('method').textContent=
+done?(s.comoTerminou||''):'';
+
 }
 
 FightScore.subscribe(render);
+
 FightScore.initRealtime('viewer');
 
 setInterval(()=>{
+
 const s=FightScore.read();
-$('timer').textContent=FightScore.formatTime(FightScore.remaining(s));
+
+$('timer').textContent=
+FightScore.formatTime(FightScore.remaining(s));
+
 },200);
+
 </script>
 
 </body>
